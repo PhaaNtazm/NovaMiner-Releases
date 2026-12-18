@@ -1,0 +1,12 @@
+*
+!/.gitattributes
+!/.gitignore
+!/README.md
+!/README.ru.md
+!/SECURITY.md
+!/HIVEOS.md
+!/BETA-LICENSE.md
+!/THIRD_PARTY_NOTICES.md
+!/release-ed25519.pem
+!/SHA256SUMS
+!/SHA256SUMS.sig
