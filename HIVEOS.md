@@ -1,38 +1,65 @@
-# HiveOS · NovaMiner 0.5.1
+# HiveOS · NovaMiner 0.5.7
 
-[English overview](README.md) · [Обзор на русском](README.ru.md) · [Signatures / Подписи](SECURITY.md)
+[English](README.md) · [Русский](README.ru.md) · [Verification / Подписи](SECURITY.md) · [Terms / Лицензия](BETA-LICENSE.md)
 
-**Closed beta by invitation. No public install URL.**  
-**Закрытая бета по приглашениям. Общедоступной ссылки для установки нет.**
+> **Closed beta by invitation · Mandatory 1% GPU time fee**
+>
+> **Закрытая бета по приглашениям · Обязательная комиссия 1% времени каждой карты**
 
-## English
+## Before you start
 
-**Before installing, confirm the mandatory developer fee of 1% of active mining time per GPU.** It applies to every profile, including `hive`. The miner opens a separate LuckyPool connection under `NovaMiner-dev`. Pool traffic uses unencrypted TCP. Use a trusted network. Never enter private keys, recovery phrases or account passwords.
+The repository has no downloadable miner. Use the private kit that matches your invitation. Obtain written or electronic acceptance of the terms and fee, plus the equipment owner's explicit permission. Check your public payout address and the developer destination in `DEVFEE.md`. The separate worker `NovaMiner-dev` uses LuckyPool. Pool traffic uses unencrypted TCP. Never enter private keys or seed phrases.
 
-1. Read the [0.5.1 license](BETA-LICENSE.md). Check the public key fingerprint through an independent channel. Follow the signed kit instructions to verify the kit and match the archive hash to the invitation. The [repository manifest](SECURITY.md) covers the documentation and key only. Check both payout destinations, including the developer details in the kit’s `DEVFEE.md`. Obtain the equipment owner’s explicit permission and record acceptance of the license and fee before installation.
-2. Save your current flight sheet, package and clocks. Follow the verified instructions for staging the archive in Hive’s cache. Open the kit’s offline `Hive-Setup.html` and compare the fee details with `DEVFEE.md`. Stop if anything differs.
-3. Create a separate PEARL flight sheet. Choose your wallet, **Configure in miner → Custom**, and the settings below. Use the newly generated configuration. Version 0.5.1 rejects the old `fee_consent` field. Set the worker name in one place only. If Extra config defines `worker`, use `%WAL%` without a worker suffix in the template.
-4. Apply to one test rig. Check the version, fee, destinations, selected cards, clocks, power, temperatures and accepted user shares. Developer jobs can briefly lower the displayed user hashrate. Keep watchdog and cooling protections enabled. Stop for unexpected connections, repeated errors or overheating.
-5. To roll back, choose **Stop miner**, wait for the clients to exit, remove this build and restore your original package, settings and flight sheet. Check temperatures and accepted shares again.
+1. Save your existing flight sheet, package and clocks. Verify the private kit with its independently confirmed public key. The repository signature covers only the repository files.
+2. On the rig, use the commands below from the extracted kit. Confirm the archive hash matches your invitation and the selected GPUs pass preflight. Stage the archive only after those checks.
+3. Open the signed kit’s `Hive-Setup.html` locally. Compare the fee and destinations. In Hive create a separate PEARL flight sheet. Choose your wallet, **Configure in miner → Custom**. Use the form or copy the table below. Set the worker once and omit the obsolete `fee_consent` field.
+4. Start on one approved rig with working cooling and watchdogs. Check the version, GPUs, clocks, power, temperatures, progress and accepted user shares. A five-minute check covers startup only. Fee activity normally starts later. Stop on repeated faults, overheating or an unexpected connection.
 
-## First flight sheet / Первый полётный лист
+## Перед началом
 
-| Field / Поле | Initial value / Начальное значение |
+В репозитории нет программы для скачивания. Нужен закрытый комплект из приглашения. Зафиксируйте согласие с лицензией и комиссией, получите явное разрешение владельца оборудования. Проверьте свой публичный адрес выплат и реквизиты разработчика в `DEVFEE.md`. Отдельный воркер `NovaMiner-dev` работает через LuckyPool. TCP без шифрования. Не вводите приватные ключи и фразы восстановления.
+
+1. Сохраните прежний полётник, пакет и частоты. Проверьте закрытый комплект по ключу, отпечаток которого сверен независимо. Подпись репозитория распространяется только на его файлы.
+2. На риге выполните команды ниже из распакованного комплекта. Проверьте соответствие хеша приглашению и пригодность выбранных карт. Только после этого подготовьте кеш.
+3. Откройте на компьютере `Hive-Setup.html` из подписанного комплекта. Сверьте комиссию и получателей. В Hive создайте отдельный полётный лист PEARL. Выберите кошелёк, **Настроить в майнере → Custom**. Перенесите поля из формы или таблицы. Имя воркера укажите один раз. Не копируйте старое поле `fee_consent`.
+4. Сначала примените лист к одному согласованному ригу с рабочим охлаждением и защитами. Проверьте версию, карты, частоты, мощность, температуру, выполнение работы и приём шар. Пяти минут хватает только для проверки запуска. Комиссия обычно начнётся позже. При перегреве, повторных сбоях или неожиданном подключении остановите майнер.
+
+## Private kit · Закрытый комплект
+
+HiveOS x86-64, SSE4.1, Python 3.8+, NVIDIA SM 8.6, `nvidia-smi`, OpenSSL 3 for verification, Linux `memfd` with seals, `/proc/self/fd` and OFD locks. Keep the matching client and adapter together. Используйте клиент и адаптер одной сборки.
+
+```sh
+openssl pkeyutl -verify -pubin -inkey release-ed25519.pem -sigfile SHA256SUMS.sig -rawin -in SHA256SUMS &&
+sha256sum -c SHA256SUMS &&
+sha256sum novaminer057-0.5.7.tar.gz &&
+python3 -IB preflight.py &&
+python3 -IB gpu_check.py
+```
+
+Only after successful verification and device review · Только после успешной проверки комплекта и карт
+
+```sh
+python3 -IB verify.py --stage-cache /hive/miners/custom/downloads
+```
+
+**Cache required.** The installer must find the verified archive in the cache on each rig. The local URL in the form cannot download a missing file. If Hive tries to download from localhost, stop and check the cache and installer. Do not overwrite an existing archive. Verify its digest before reuse.
+
+**Кеш обязателен.** На каждом риге установщик должен найти проверенный архив в кеше. Локальный адрес из формы не скачает отсутствующий файл. Если Hive пытается скачать его с localhost, остановитесь и проверьте кеш и установщик. Существующий архив не перезаписывайте, перед повторным использованием сверьте хеш.
+
+## First flight sheet · Первый полётный лист
+
+| Field / Поле | Value / Значение |
 |---|---|
-| Miner name | `novaminer051` |
-| Installation URL | From the verified 0.5.1 kit / Из проверенного комплекта 0.5.1 |
+| Miner name | `novaminer057` |
+| Installation URL | From the verified offline form / Из проверенной автономной формы |
 | Hash algorithm | `pearlhash` |
 | Wallet and worker template | `%WAL%.%WORKER_NAME%` |
 | Pool URL | `host:port` · TCP |
 | Pass | `x` |
 | Extra config arguments | `hive` |
 
-## Русский
+## Rollback
 
-**Перед установкой подтвердите согласие с обязательной комиссией разработчика в размере 1% активного времени каждой карты.** Ставка действует для всех профилей, включая `hive`. Майнер открывает отдельное соединение с LuckyPool для воркера `NovaMiner-dev`. Данные передаются по TCP без шифрования. Используйте доверенную сеть. Не вводите приватные ключи, фразы восстановления и пароли от аккаунтов.
+**Stop miner** in Hive. Wait for all clients to exit. Confirm original clocks are restored and no pending clock recovery remains. Follow the signed kit's rollback instructions. Apply your saved sheet with its matching verified package. Verify fresh accepted shares.
 
-1. Прочитайте [лицензию 0.5.1](BETA-LICENSE.md). Сверьте отпечаток открытого ключа по независимому каналу. По инструкции из комплекта проверьте подписи и сравните хеш архива с приглашением. [Манифест репозитория](SECURITY.md) охватывает только документацию и ключ. Проверьте обоих получателей, включая реквизиты разработчика в файле `DEVFEE.md` из комплекта. До установки получите явное разрешение владельца оборудования и зафиксируйте согласие с лицензией и комиссией.
-2. Сохраните текущий полётный лист, пакет и частоты. Разместите проверенный архив в кэше Hive по инструкции из комплекта. Откройте автономный конфигуратор `Hive-Setup.html` и сверьте условия комиссии с `DEVFEE.md`. При расхождениях остановитесь.
-3. Создайте отдельный полётный лист PEARL. Выберите свой кошелёк, **Настроить в майнере → Custom** и заполните поля по таблице. Сформируйте настройки заново. Версия 0.5.1 отклоняет старое поле `fee_consent`. Задайте имя воркера в одном месте. Если в Extra config указано поле `worker`, используйте в шаблоне `%WAL%` без имени воркера.
-4. Примените лист к одному тестовому ригу. Проверьте версию, ставку, получателей, выбранные карты, частоты, мощность, нагрев и принятые шары пользователя. Во время работы на разработчика отображаемый хешрейт пользователя может ненадолго снизиться. Оставьте включёнными watchdog и защиту от перегрева. При неожиданном подключении, повторных ошибках или перегреве остановите майнер.
-5. Для отката нажмите **Остановить майнер**, дождитесь завершения клиентов, удалите эту сборку и верните прежний пакет, настройки и полётный лист. Снова проверьте температуры и приём шар на пуле.
+Остановите майнер через **Stop miner** в Hive. Подождите выхода всех клиентов. Убедитесь, что исходные частоты восстановлены и нет незавершённого возврата настроек. Следуйте инструкции отката из подписанного комплекта. Примените сохранённый полётник с соответствующим проверенным пакетом. Убедитесь, что пул снова принимает шары.

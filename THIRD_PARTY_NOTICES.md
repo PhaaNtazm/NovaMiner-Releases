@@ -1,4 +1,4 @@
-# NovaMiner 0.5.1 · Third-party notices / Сторонние компоненты
+# NovaMiner 0.5.7 · Third-party notices / Сторонние компоненты
 
 The HiveOS archive carries the original license texts, copyright lines and attribution files in `notices/` under its top-level miner directory. Keep that directory intact. This index supplements the original notices. Each third-party license governs its own material. NovaMiner's [beta license](BETA-LICENSE.md) applies to the licensor's original work and preserves all mandatory and third-party rights.
 
