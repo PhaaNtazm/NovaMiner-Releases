@@ -1,44 +1,38 @@
 # NovaMiner 0.5.7
 
-[Русский](README.ru.md) · [HiveOS setup](HIVEOS.md) · [Verify signatures](SECURITY.md) · [Beta terms](BETA-LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+**HiveOS · NVIDIA · PearlHash (PEARL) · Developer fee 1%**
 
-**PearlHash for NVIDIA on HiveOS · Closed commercial beta · Mandatory 1% developer fee**
+[Русский](README.ru.md)  ·  [Download for HiveOS](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.5.7/novaminer057-0.5.7.tar.gz)  ·  [Setup kit](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.5.7/NovaMiner-0.5.7-HiveOS.zip)  ·  [Releases](https://github.com/PhaaNtazm/NovaMiner-Releases/releases)
 
-The beta is available by invitation. This repository provides documentation and the verification key. There is no public miner download or installation URL. GitHub’s source archives contain documentation only.
+Supports **RTX 3060 12 GB, RTX 3070 and RTX 3070 Laptop GPU** subject to hardware checks. Tested on four 3070 Laptop GPUs and one 3060. Desktop 3070 is eligible but was not measured in that run. AMD, Ti variants and Windows are outside this release.
 
-## Start with one rig
+## Install on HiveOS
 
-1. Read the [terms](BETA-LICENSE.md) and obtain the equipment owner’s explicit consent to mining, the fee and any clock changes.
-2. Check the invitation and [verify your private kit](SECURITY.md). Confirm both PEARL destinations and the pool in the signed files.
-3. [Prepare the Hive cache and a separate flight sheet](HIVEOS.md). Use the offline form in the kit. The default `hive` profile keeps your existing settings.
+Save your current flight sheet. Obtain the rig owner’s permission and read the [license](BETA.md) and [fee details](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.5.7/DEVFEE.md) before installation. In a new PEARL flight sheet, select your wallet, choose **Configure in miner → Custom**, then paste this into **Installation URL**.
 
-| Hardware | 0.5.7 status |
+```text
+https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.5.7/novaminer057-0.5.7.tar.gz
+```
+
+| Field | Value |
 |---|---|
-| RTX 3070 Laptop GPU and RTX 3060 12 GB | Tested together on one five-GPU rig |
-| Desktop RTX 3070 | Eligible for self-check. No result from this run |
-| Ti models, AMD and other GPUs | Outside this beta |
+| Miner name | `novaminer057` |
+| Hash algorithm | `pearlhash` |
+| Wallet and worker template | `%WAL%.%WORKER_NAME%` |
+| Pool URL | Your PEARL pool’s `host:port`, TCP without TLS |
+| Pass | `x` |
+| Extra config arguments | `hive` |
 
-Requires x86-64 with SSE4.1, Python 3.8+, NVIDIA SM 8.6, Hive telemetry and the Linux features listed in the [setup guide](HIVEOS.md).
+Save the sheet, apply to one test rig and check the version, clocks, temperature and accepted shares. The `hive` profile keeps your existing settings. Leave watchdogs and cooling enabled. Never enter private keys or seed phrases. If a box is already populated, check its value. Stop the previous miner and finish any clock recovery before switching.
 
-## How the fee works
+**Prefer a form?** Download the [setup kit](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.5.7/NovaMiner-0.5.7-HiveOS.zip), verify it and open `Hive-Setup.html` locally. The form generates the fields for specific cards and optional profiles. GitHub’s automatic “Source code” archives contain documentation only.
 
-Every profile budgets **1% of active GPU time** for developer work from the first run. There is no opt-out switch. After 1,782 seconds of credited user work a GPU may spend up to 18 seconds on the developer connection, including switching. The group schedules one GPU at a time and waits 60 seconds after a normal return. A momentary dip in the user rate is expected. Missed intervals expire. If a driver delay causes an overrun, the miner records it and suspends the fee on that client for the session.
+## Developer fee
 
-The separate `NovaMiner-dev` worker connects to `pearl-ru.luckypool.io:3361` even if payout addresses match. The user’s NOCK suffix is omitted from developer work. TCP is unencrypted. See `DEVFEE.md` in the verified kit for the destination and accounting. The time budget does not guarantee a percentage of rewards. To discontinue, stop mining and [restore your previous setup](HIVEOS.md#rollback).
+The mandatory **1% active GPU time budget** includes switching. After 1,782 seconds of credited user work a card can spend up to 18 seconds on the separate LuckyPool worker `NovaMiner-dev`. Cards in a group take turns. Brief dips in user hashrate may occur. Rewards vary and the miner does not debit your wallet. Pool traffic is unencrypted. If you do not accept these terms, do not install. To stop, use **Stop miner**, wait for the clients to exit, confirm the previous clocks are restored and reapply your saved flight sheet.
 
-## What we measured
+[Hardware and profiles](COMPATIBILITY.md) · [Verification and support](SECURITY.md) · [Third-party notices](COMPONENTS.md)
 
-One rig ran four RTX 3070 Laptop GPUs and one RTX 3060 12 GB with the same Hive profile across builds. Core clocks in slot order were 1740 / 1680 / 1740 / 1800 / 1710 MHz, with the 3060 in the fourth slot. Memory was 810 MHz. Each interval covers the first 68 minutes with all five GPUs working.
+### Measured on one rig
 
-| Rig metric | 0.5.5 | 0.5.7 |
-|---|---:|---:|
-| User work, TH/s | 331.74 | 331.33 |
-| GPU board power, W | 386.26 | 387.26 |
-| User efficiency, GH/J | 857.94 | 856.06 |
-| Lowest 60-second mean, TH/s | 285.25 | 311.44 |
-| Dips below 310 TH/s | 8 | 10 |
-| Longest dip, seconds | 46.5 | 32.0 |
-| User shares accepted / rejected during interval | 51 / 0 | 79 / 0 |
-| Pool reconnects | 2 | 0 |
-
-All ten fee windows on 0.5.7 returned to user work. The minute average held up better while brief drops remained. The runs had different network conditions. They do not establish greater speed, energy efficiency or long-term stability. Rates use completed user work over elapsed time. NVML measures the GPU boards only. Pool estimates vary.
+In a 68-minute run on the five GPUs above, NovaMiner averaged **331.33 TH/s of user work at 387.26 W of GPU board power** (856.06 GH/J). Core frequencies were 1740, 1680, 1740, 1800 and 1710 MHz, with the 3060 fourth. Memory was 810 MHz. The pool accepted 79 user shares in the interval, rejected none and accepted one developer share. All ten switches returned to user work. This short run does not establish long-term reliability, pool income or a performance advantage.
