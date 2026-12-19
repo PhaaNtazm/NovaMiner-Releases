@@ -42,9 +42,11 @@ python3 -IB preflight.py
 python3 -IB gpu_check.py
 ```
 
-If you tested a private build named 0.5.7, check the hash of the cached archive. HiveOS may reuse an earlier file with the same name. The public installer contains updated terms and notices. Keep your rollback copy. Never replace a running installation in place.
+## Reinstalling 0.5.7 · Повторная установка 0.5.7
 
-Если раньше использовалась закрытая 0.5.7, сверьте хеш архива в кеше HiveOS. При одинаковом имени может использоваться старая копия. Публичный архив содержит обновлённые условия и уведомления. Сохраните копию для отката и не заменяйте файлы работающей версии.
+If the rig has already used an archive with this filename, [check the cached archive and installed files](HIVEOS.md#hiveos-cache). Keep a rollback copy. Never replace a running installation in place.
+
+Если на риге уже использовался архив с таким именем, [проверьте кеш и установленные файлы](HIVEOS.md#кеш-hiveos). Сохраните копию для отката. Дождитесь остановки майнера перед заменой файлов.
 
 ## Support · Поддержка
 
