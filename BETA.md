@@ -1,4 +1,4 @@
-# NovaMiner 0.6.0 · Public software license · Условия использования
+# NovaMiner 0.6.1 · Public software license · Условия использования
 
 **HiveOS · PearlHash · 1% mandatory developer time budget per GPU · Обязательная комиссия 1% времени каждой карты**
 

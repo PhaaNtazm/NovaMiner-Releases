@@ -1,12 +1,12 @@
-# Verify NovaMiner 0.6.0 Beta · Проверка NovaMiner 0.6.0 Beta
+# Verify NovaMiner 0.6.1 Beta · Проверка NovaMiner 0.6.1 Beta
 
-[English](README.md) · [На русском](README.ru.md) · [Release files / Файлы релиза](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.0-beta)
+[English](README.md) · [На русском](README.ru.md) · [Release files / Файлы релиза](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.1-beta)
 
 ## Requirements · Требования
 
-HiveOS x86-64, SSE4.1 CPU, Python 3.8+, `libcrypto.so.1.1` or `libcrypto.so.3`, compatible NVIDIA driver, `nvidia-smi`, working Hive telemetry, Linux `memfd` with seals, `/proc/self/fd` and OFD locks. See [GPU compatibility and operating limits](COMPATIBILITY.md).
+HiveOS x86-64, SSE4.1 CPU, CPython 3.8+, `libcrypto.so.1.1` or `libcrypto.so.3`, compatible NVIDIA driver, `nvidia-smi`, working Hive telemetry, Linux `memfd` with seals, `/proc/self/fd` and OFD locks. See [GPU compatibility and operating limits](COMPATIBILITY.md).
 
-Требуются HiveOS x86-64, CPU с SSE4.1, Python 3.8+, `libcrypto.so.1.1` или `libcrypto.so.3`, совместимый драйвер NVIDIA, `nvidia-smi`, датчики Hive, поддержка `memfd` с защитой от изменений, `/proc/self/fd` и блокировок OFD. См. [совместимость и ограничения](COMPATIBILITY.md).
+Требуются HiveOS x86-64, CPU с SSE4.1, CPython 3.8+, `libcrypto.so.1.1` или `libcrypto.so.3`, совместимый драйвер NVIDIA, `nvidia-smi`, датчики Hive, поддержка `memfd` с защитой от изменений, `/proc/self/fd` и блокировок OFD. См. [совместимость и ограничения](COMPATIBILITY.md).
 
 ## Signature · Подпись
 
@@ -23,17 +23,17 @@ Download the installer, its matching `.sig` and the public key from the release.
 Скачайте архив, соответствующую подпись `.sig` и открытый ключ из релиза. Выполните команду на компьютере с OpenSSL 3. При ошибке остановите установку.
 
 ```sh
-openssl pkeyutl -verify -pubin -inkey release-ed25519.pem -rawin -in novaminer060beta-0.6.0.tar.gz -sigfile novaminer060beta-0.6.0.tar.gz.sig
+openssl pkeyutl -verify -pubin -inkey release-ed25519.pem -rawin -in novaminer061beta-0.6.1.tar.gz -sigfile novaminer061beta-0.6.1.tar.gz.sig
 ```
 
 ## Checksums · Контрольные суммы
 
-The installer SHA-256 is also listed in the [signed release manifest](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.6.0-beta/SHA256SUMS).
+The installer SHA-256 is also listed in the [signed release manifest](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.6.1-beta/SHA256SUMS).
 
-SHA-256 установщика также указан в [подписанном списке файлов релиза](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.6.0-beta/SHA256SUMS).
+SHA-256 установщика также указан в [подписанном списке файлов релиза](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.6.1-beta/SHA256SUMS).
 
 ```text
-279743bbf4497b0760db342c6a477b212f3505620f592520432364553798cc08
+966c02a5b9788ed9517e0c16ca8546abebd14cd250ac4eba826c3fc435f18b96
 ```
 
 To verify a complete set, keep the files from the release and the Git checkout in separate directories. Each set has its own `SHA256SUMS` and signature. Run the following in the directory containing the complete set.

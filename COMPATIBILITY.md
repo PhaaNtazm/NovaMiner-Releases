@@ -1,4 +1,4 @@
-# NovaMiner 0.6.0 Beta · NVIDIA
+# NovaMiner 0.6.1 Beta · NVIDIA
 
 [Install](README.md) · [Установка](README.ru.md) · [Benchmarks / Бенчмарки](BENCHMARKS.md) · [HiveOS](HIVEOS.md)
 

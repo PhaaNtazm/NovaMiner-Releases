@@ -1,8 +1,8 @@
-# NovaMiner 0.6.0 Beta
+# NovaMiner 0.6.1 Beta
 
 **PearlHash · NVIDIA · HiveOS · Комиссия разработчика 1%**
 
-[English](README.md) · [Скачать для HiveOS](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.6.0-beta/novaminer060beta-0.6.0.tar.gz) · [Бенчмарки видеокарт](BENCHMARKS.md) · [Файлы релиза](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.0-beta)
+[English](README.md) · [Скачать для HiveOS](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.6.1-beta/novaminer061beta-0.6.1.tar.gz) · [Бенчмарки видеокарт](BENCHMARKS.md) · [Файлы релиза](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.1-beta)
 
 NovaMiner добывает PEARL на ригах с 1–16 видеокартами NVIDIA. Профиль `hive` сохраняет разгон из HiveOS. Перед запуском каждая карта проходит самопроверку.
 
@@ -22,14 +22,14 @@ NovaMiner добывает PEARL на ригах с 1–16 видеокарта�
 2. Вставьте прямую ссылку в **Установочный URL**. Распаковывать архив не нужно.
 
 ```text
-https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.6.0-beta/novaminer060beta-0.6.0.tar.gz
+https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.6.1-beta/novaminer061beta-0.6.1.tar.gz
 ```
 
 3. Заполните остальные поля. Вместо `host:port` подставьте сервер и TCP-порт своего пула Pearl.
 
 | Поле HiveOS | Значение |
 |---|---|
-| Имя майнера | `novaminer060beta` |
+| Имя майнера | `novaminer061beta` |
 | Хэш алгоритм | `pearlhash` |
 | Кошелёк и воркер | `%WAL%.%WORKER_NAME%` |
 | Адрес пула | `host:port` |
@@ -37,7 +37,7 @@ https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.6.0-beta/no
 | TLS | Выключен |
 | Доп. параметры конфигурации | `hive` |
 
-4. Сохраните лист. Остановите прежний майнер, дождитесь возврата частот и примените лист к одному ригу. При запуске Hive может временно показывать `n/a`. Проверьте скорость каждой карты, температуры и имя воркера на пуле.
+4. Сохраните лист. Остановите прежний майнер, дождитесь возврата частот и примените лист к одному ригу. При первом запуске отведите около 2–3 минут на подбор ядра и самопроверку. В это время Hive может показывать `n/a`. Проверьте скорость каждой карты, температуры и имя воркера на пуле.
 
 Оставьте знаки процента по обе стороны переменных Hive. Укажите один сервер Pearl по TCP. Если пул требует суффикс кошелька, добавьте его один раз. [Шаблоны кошельков, имена воркеров, смешанные риги и проверка кеша](HIVEOS.md).
 
@@ -45,8 +45,10 @@ https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.6.0-beta/no
 
 Обязательный бюджет составляет **1% активного времени каждой карты** с учётом переключений. Отдельный воркер `NovaMiner-dev` подключается к выбранному вами серверу и порту. Доля дохода может отличаться от доли времени. Hive показывает общую скорость карт с учётом комиссии. [Правила расчёта и адрес получателя](DEVFEE.md).
 
-## Обновление с 0.5.7
+## Обновление с 0.6.0 Beta или 0.5.7
 
-Замените имя майнера и установочный URL. Если текущие настройки кошелька и пула подходят, оставьте их без изменений. Для отката доступна [версия 0.5.7](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.5.7).
+В поле **Имя майнера** укажите `novaminer061beta`, а в **Установочный URL** вставьте ссылку выше. Параметры кошелька, пула и профиля можно сохранить. Оставьте копию прежнего листа для отката.
+
+Профили карт и автоматический подбор ядра теперь входят в сборку в виде скомпилированных модулей. Вычислительное ядро и программа запуска остались версии 0.6.0. В [таблице](BENCHMARKS.md) приведены замеры 0.6.0.
 
 [Поддержка](SECURITY.md#support) · [Сторонние компоненты](COMPONENTS.md) · [Все релизы](https://github.com/PhaaNtazm/NovaMiner-Releases/releases)

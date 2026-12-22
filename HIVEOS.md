@@ -1,6 +1,6 @@
-# HiveOS · NovaMiner 0.6.0 Beta
+# HiveOS · NovaMiner 0.6.1 Beta
 
-[Quick install](README.md#install-on-hiveos) · [Установка](README.ru.md#установка-в-hiveos) · [Download / Скачать](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.6.0-beta/novaminer060beta-0.6.0.tar.gz) · [Fee 1% / Комиссия 1%](DEVFEE.md)
+[Quick install](README.md#install-on-hiveos) · [Установка](README.ru.md#установка-в-hiveos) · [Download / Скачать](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.6.1-beta/novaminer061beta-0.6.1.tar.gz) · [Fee 1% / Комиссия 1%](DEVFEE.md)
 
 ## Wallet and worker · Кошелёк и воркер
 
@@ -40,17 +40,17 @@ By default `hive` keeps existing clocks and selects all compatible cards, includ
 
 ## HiveOS cache · Кеш HiveOS
 
-When updating, set both **Miner name** to `novaminer060beta` and **Installation URL** to the direct archive link. If the rig has already used this name and version, check the cached archive on the rig. The cache may be absent on a clean installation.
+When updating, set both **Miner name** to `novaminer061beta` and **Installation URL** to the direct archive link. If the rig has already used this name and version, check the cached archive on the rig. The cache may be absent on a clean installation.
 
-При обновлении укажите **Имя майнера** `novaminer060beta` и прямую ссылку в поле **Установочный URL**. Если риг уже использовал это имя и версию, проверьте архив на самом риге. При первой установке кеш может отсутствовать.
+При обновлении укажите **Имя майнера** `novaminer061beta` и прямую ссылку в поле **Установочный URL**. Если риг уже использовал это имя и версию, проверьте архив на самом риге. При первой установке кеш может отсутствовать.
 
 ```sh
-printf '%s  %s\n' '279743bbf4497b0760db342c6a477b212f3505620f592520432364553798cc08' /hive/miners/custom/downloads/novaminer060beta-0.6.0.tar.gz | sha256sum -c -
+printf '%s  %s\n' '966c02a5b9788ed9517e0c16ca8546abebd14cd250ac4eba826c3fc435f18b96' /hive/miners/custom/downloads/novaminer061beta-0.6.1.tar.gz | sha256sum -c -
 ```
 
-A mismatch means you should stop the miner, wait for the original clocks to return, keep the old archive as a backup and reinstall from the [official release](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.0-beta). Never overwrite a running installation.
+A mismatch means you should stop the miner, wait for the original clocks to return, keep the old archive as a backup and reinstall from the [official release](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.1-beta). Never overwrite a running installation.
 
-При несовпадении суммы остановите майнер, дождитесь возврата частот, сохраните старый архив отдельно и повторите установку с [официальной страницы](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.0-beta). Не заменяйте файлы работающей версии.
+При несовпадении суммы остановите майнер, дождитесь возврата частот, сохраните старый архив отдельно и повторите установку с [официальной страницы](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.1-beta). Не заменяйте файлы работающей версии.
 
 ## Installed files
 
@@ -62,8 +62,8 @@ Run on the rig after installation. Each line should show `OK`. If verification f
 
 ```sh
 (
-  cd /hive/miners/custom/novaminer060beta &&
-  printf '%s  SHA256SUMS\n' '2107567a13ebfb2e9e2acb3e162ae7aeffc26a9ece62f5176c00c62f433b19c7' |
+  cd /hive/miners/custom/novaminer061beta &&
+  printf '%s  SHA256SUMS\n' '8a06b2d49ba412920617648294d1943bcff75bd0d27ef59fa8347e19f4c5f4b1' |
     sha256sum -c - &&
   sha256sum -c SHA256SUMS
 )
@@ -71,6 +71,6 @@ Run on the rig after installation. Each line should show `OK`. If verification f
 
 ## Rollback · Откат
 
-Choose **Stop miner**, wait for the clients to exit, then check for pending recovery in `/run/novaminer060beta/clock-undo.json`. If present, let this version complete recovery. Keep the journal intact. Restore your saved sheet after recovery.
+Choose **Stop miner**, wait for the clients to exit, then check for pending recovery in `/run/novaminer061beta/clock-undo.json`. If present, let this version complete recovery. Keep the journal intact. Restore your saved sheet after recovery.
 
-Нажмите **Stop miner**, дождитесь остановки клиентов и проверьте наличие `/run/novaminer060beta/clock-undo.json`. Если файл существует, завершите восстановление в текущей версии. Сохраните журнал. После восстановления примените прежний лист.
+Нажмите **Stop miner**, дождитесь остановки клиентов и проверьте наличие `/run/novaminer061beta/clock-undo.json`. Если файл существует, завершите восстановление в текущей версии. Сохраните журнал. После восстановления примените прежний лист.
