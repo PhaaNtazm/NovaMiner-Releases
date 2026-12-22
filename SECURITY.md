@@ -1,55 +1,53 @@
-# Verify NovaMiner 0.5.7 · Проверка NovaMiner 0.5.7
+# Verify NovaMiner 0.6.0 Beta · Проверка NovaMiner 0.6.0 Beta
 
-[Home](README.md) · [На русском](README.ru.md) · [Release files / Файлы релиза](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.5.7)
+[English](README.md) · [На русском](README.ru.md) · [Release files / Файлы релиза](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.0-beta)
 
-## System requirements · Требования
+## Requirements · Требования
 
-HiveOS x86-64, CPU with SSE4.1, NVIDIA SM 8.6, Python 3.8+, `nvidia-smi`, working Hive temperature and power telemetry. The device checker needs system `libcrypto.so.1.1` or `libcrypto.so.3`. Linux must support `memfd` with seals, `/proc/self/fd` and OFD locks. Keep the matching client and adapter together.
+HiveOS x86-64, SSE4.1 CPU, Python 3.8+, `libcrypto.so.1.1` or `libcrypto.so.3`, compatible NVIDIA driver, `nvidia-smi`, working Hive telemetry, Linux `memfd` with seals, `/proc/self/fd` and OFD locks. See [GPU compatibility and operating limits](COMPATIBILITY.md).
 
-Для проверки оборудования нужны системная библиотека `libcrypto.so.1.1` или `libcrypto.so.3` и рабочие датчики температуры и мощности Hive. Используйте клиент и адаптер одной сборки.
+Требуются HiveOS x86-64, CPU с SSE4.1, Python 3.8+, `libcrypto.so.1.1` или `libcrypto.so.3`, совместимый драйвер NVIDIA, `nvidia-smi`, датчики Hive, поддержка `memfd` с защитой от изменений, `/proc/self/fd` и блокировок OFD. См. [совместимость и ограничения](COMPATIBILITY.md).
 
-## Public key · Открытый ключ
+## Signature · Подпись
 
-The SHA-256 fingerprint of `release-ed25519.pem` is below. Compare it with a copy obtained independently. A signature verifies file integrity relative to that key. It cannot certify performance or software safety.
+Compare the SHA-256 fingerprint of `release-ed25519.pem` with a trusted copy. The same key signs the archive and the checksum list. A signature authenticates the file relative to this key. It gives no guarantee of performance or safety.
 
-Сверьте отпечаток ключа по независимому каналу. Подпись подтверждает целостность файлов относительно этого ключа. Она не гарантирует безопасность программы или её производительность.
+Сверьте отпечаток SHA-256 файла `release-ed25519.pem` с доверенной копией. Архив и список сумм подписаны одним ключом. Подпись позволяет проверить подлинность файла относительно этого ключа. Она не гарантирует безопасность программы или её производительность.
 
 ```text
 8cc39bee587c956ddbabf42e28cb387a7b2162d6fa2f0de16c65c9aefbe01d65
 ```
 
-With OpenSSL 3, verify the file you chose and its matching .sig from the release. Use the first command for the Hive installer or the second for the ZIP. Stop on failure.
+Download the installer, its matching `.sig` and the public key from the release. Run the command on a computer with OpenSSL 3. Stop if verification fails.
 
-Скачайте файл, соответствующую подпись .sig и открытый ключ. В OpenSSL 3 выполните первую команду для архива Hive или вторую для ZIP. При ошибке остановитесь.
+Скачайте архив, соответствующую подпись `.sig` и открытый ключ из релиза. Выполните команду на компьютере с OpenSSL 3. При ошибке остановите установку.
 
 ```sh
-openssl pkeyutl -verify -pubin -inkey release-ed25519.pem -rawin -in novaminer057-0.5.7.tar.gz -sigfile novaminer057-0.5.7.tar.gz.sig
-openssl pkeyutl -verify -pubin -inkey release-ed25519.pem -rawin -in NovaMiner-0.5.7-HiveOS.zip -sigfile NovaMiner-0.5.7-HiveOS.zip.sig
+openssl pkeyutl -verify -pubin -inkey release-ed25519.pem -rawin -in novaminer060beta-0.6.0.tar.gz -sigfile novaminer060beta-0.6.0.tar.gz.sig
 ```
 
-To verify a complete set, use its own `SHA256SUMS` and signature. Keep the Git checkout, release assets and extracted ZIP in separate directories. Do not mix their manifests.
+## Checksums · Контрольные суммы
 
-Для проверки полного набора используйте его собственные суммы и подпись. У файлов репозитория, файлов релиза и распакованного ZIP разные манифесты. Храните их в отдельных папках.
+The installer SHA-256 is also listed in the [signed release manifest](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.6.0-beta/SHA256SUMS).
+
+SHA-256 установщика также указан в [подписанном списке файлов релиза](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.6.0-beta/SHA256SUMS).
+
+```text
+279743bbf4497b0760db342c6a477b212f3505620f592520432364553798cc08
+```
+
+To verify a complete set, keep the files from the release and the Git checkout in separate directories. Each set has its own `SHA256SUMS` and signature. Run the following in the directory containing the complete set.
+
+Для полной проверки держите файлы из релиза и копию репозитория в разных папках. У каждого комплекта свои `SHA256SUMS` и подпись. Выполните команду в каталоге с полным комплектом.
 
 ```sh
 openssl pkeyutl -verify -pubin -inkey release-ed25519.pem -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig && sha256sum -c SHA256SUMS
 ```
 
-Optional from the verified ZIP on Linux · Дополнительно из проверенного ZIP в Linux
+[Check the installed files in HiveOS / Проверить файлы на риге](HIVEOS.md#installed-files)
 
-```sh
-python3 -IB preflight.py
-python3 -IB gpu_check.py
-```
-
-## Reinstalling 0.5.7 · Повторная установка 0.5.7
-
-If the rig has already used an archive with this filename, [check the cached archive and installed files](HIVEOS.md#hiveos-cache). Keep a rollback copy. Never replace a running installation in place.
-
-Если на риге уже использовался архив с таким именем, [проверьте кеш и установленные файлы](HIVEOS.md#кеш-hiveos). Сохраните копию для отката. Дождитесь остановки майнера перед заменой файлов.
-
-## Support · Поддержка
+## Support
 
 For non-sensitive issues, use [GitHub Issues](https://github.com/PhaaNtazm/NovaMiner-Releases/issues) with the version, GPU model, driver and a redacted error message. Never post credentials, wallet details, rig identifiers, IP addresses, complete logs or vulnerability details.
 
-Для обычной ошибки укажите в GitHub Issues версию майнера, модель карты, драйвер и обезличенный текст ошибки. Не публикуйте пароли, адреса кошельков, идентификаторы рига, IP-адреса, полные журналы или подробности уязвимостей.
+Для обычной ошибки укажите в [GitHub Issues](https://github.com/PhaaNtazm/NovaMiner-Releases/issues) версию майнера, модель карты, драйвер и обезличенный текст ошибки. Не публикуйте пароли, адреса кошельков, идентификаторы рига, IP-адреса, полные журналы или подробности уязвимостей.

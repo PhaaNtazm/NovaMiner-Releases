@@ -1,55 +1,54 @@
-# NovaMiner 0.5.7 · GPU selection · Выбор карт
+# NovaMiner 0.6.0 Beta · NVIDIA
 
-| Device reported by driver | Status | Eco | Balanced | Performance |
+[Install](README.md) · [Установка](README.ru.md) · [Benchmarks / Бенчмарки](BENCHMARKS.md) · [HiveOS](HIVEOS.md)
+
+**HiveOS x86-64 · CUDA Compute Capability 8.6, 8.9, 12.0 · 1–16 GPUs**
+
+| GPU | Support / Поддержка | Eco | Balanced | Performance |
 |---|---|---:|---:|---:|
-| GeForce RTX 3060 12 GB | Eligible / Предварительно подходит | 1440 | 1800 | 1845 |
-| GeForce RTX 3070 | Eligible / Предварительно подходит | 1320 | 1650 | 1710¹ |
-| GeForce RTX 3070 Laptop GPU | Eligible / Предварительно подходит | 1470 | 1560 | 1680 |
-| GeForce RTX 3060 Ti, RTX 3070 Ti | Offline candidates / Пока отключены | — | — | — |
-| Other GPUs / Остальные модели | Disabled / Отключены | — | — | — |
+| RTX 3060 12 GB | Beta | 1440 | 1800 | 1845 |
+| RTX 3070 8 GB | Beta | 1320 | 1650 | 1710¹ |
+| RTX 3070 Laptop 8 GB | Beta | 1470 | 1560 | 1680 |
+| Other compatible RTX 30 and RTX 40 | Experimental / Экспериментальная | — | — | — |
+| **GeForce RTX 50 · Blackwell** | **Experimental / Экспериментальная** | — | — | — |
 
-The flight sheet runs R1226. The table describes eligibility for self-checks, with no speed or stability claims. Values are core targets in MHz. The default `hive` keeps existing settings. The three optional profiles request memory up to 810 MHz and honor lower Hive locks. ¹Desktop RTX 3070 Performance retains an existing fixed clock up to 1860 MHz. No automatic search for maximum clocks.
+The default `hive` profile preserves Hive clocks. Use it for mixed rigs and experimental cards. Other profiles are optional and available only for the first three models. The table gives core clock targets in MHz. These profiles request up to 810 MHz memory and respect lower existing locks. ¹For the desktop RTX 3070, Performance keeps an existing core lock up to 1860 MHz.
 
-Полётный лист использует R1226. Таблица отражает предварительный отбор для самопроверки. Стабильность и скорость требуют замера на каждой конфигурации. Указаны частоты ядра в МГц. По умолчанию `hive` сохраняет настройки Hive. В трёх дополнительных профилях память ограничивается частотой до 810 МГц. Приоритет у более низких фиксаций Hive. ¹На настольной RTX 3070 профиль Performance сохраняет ранее зафиксированную частоту ядра до 1860 МГц. Автоподбора разгона нет.
+По умолчанию профиль `hive` сохраняет частоты HiveOS. Используйте его для смешанных ригов и экспериментальных моделей. Режимы `eco`, `balanced` и `performance` доступны только для первых трёх моделей. В таблице приведены целевые частоты ядра в МГц. Эти режимы запрашивают до 810 МГц по памяти и учитывают более низкие фиксации частот. ¹Для настольной RTX 3070 режим Performance сохраняет ранее установленную частоту ядра до 1860 МГц.
 
-## Mixed rigs · Смешанные риги
+Startup requires a compatible NVIDIA driver, usable GPU resources, valid telemetry and a successful self-check. Support for a GPU architecture does not guarantee every board will run. This release covers HiveOS only. AMD and Windows builds are separate.
 
-Use 1–16 compatible, available GPUs per instance. Use the decimal PCI bus, so `0A:00.0` maps to `10`. Exclude disabled and busy cards. The slot limit is a software limit.
+Для запуска нужны совместимый драйвер NVIDIA, достаточные ресурсы GPU, рабочие датчики и успешная самопроверка. Совместимость архитектуры не гарантирует запуск на каждой плате. В этот выпуск входит только версия для HiveOS с NVIDIA.
 
-Выберите от 1 до 16 совместимых свободных карт. Указывайте десятичный номер шины PCI. Адрес `0A:00.0` соответствует шине `10`. Исключите отключённые и занятые карты. 16 — ограничение программы. Подтверждение работы на таком числе физических карт требует отдельного испытания.
+## Operating limits · Ограничения
 
-```json
-{"profile":"performance","gpu_buses":[1,2,4,5,6],"overrides":{"5":"balanced"}}
-```
+These checks can stop the miner. The limits below are thresholds, not tuning targets. Keep cooling and hardware protections active.
 
-This example assigns Balanced to bus 5 and Performance to the other four selected cards. An unsupported or absent card explicitly requested by bus prevents startup. Automatic selection skips models outside the supported list.
+При выходе за эти пределы майнер может остановиться. В таблице указаны пороги защиты. Оставляйте охлаждение и аппаратные защиты включёнными.
 
-Пример задаёт Balanced для шины 5, Performance для остальных четырёх выбранных карт. Если указать неподдерживаемую или отсутствующую карту явно, запуск прервётся. При автоматическом выборе неподдерживаемые модели пропускаются.
+| Sensor or GPU / Датчик или модель | Limit / Порог |
+|---|---|
+| RTX 3060 12 GB, 3070, 3070 Laptop, 3080 10/12 GB, 4080, 5070 Ti, 5080, 5090 | GPU ≤ 64 °C |
+| RTX 4070, 4090, other unprofiled cards / остальные карты без отдельного профиля | GPU ≤ 75 °C |
+| Junction, if reported / Температура перехода при наличии датчика | < 85 °C |
+| Desktop RTX 3070 fan / Вентилятор настольной RTX 3070 | ≤ 80% |
 
-## Beta checks · Границы беты
+For the first three models combined, total board draw must stay below the sum of their allowances. Each GPU must also stay below 220 W.
 
-The GPU model screen is preliminary. The runtime requires compute capability 8.6, a supported device configuration and passed self-tests. Check each system separately. GPU temperature must remain below 65 °C, reported junction temperature below 85 °C and desktop 3070 fan speed at or below 80%. Each board must draw less than 220 W. Aggregate board power must remain below the sum of 155 W per desktop 3070, 97 W per 3070 Laptop and 102 W per 3060. These are beta checks. The miner leaves power limits in Hive.
+На трёх основных моделях суммарная мощность должна быть ниже суммы допусков для этих карт. Каждая из них должна потреблять менее 220 Вт.
 
-Проверка модели предварительная. Требуются архитектура 8.6, поддерживаемая конфигурация и успешная самопроверка. Пороги беты для ядра ниже 65 °C, для доступного датчика перехода ниже 85 °C, для вентилятора настольной 3070 до 80%. Для каждой платы показания должны быть ниже 220 Вт. Суммарная мощность плат должен быть ниже суммы из 155 Вт на 3070, 97 Вт на 3070 Laptop и 102 Вт на 3060. Это пределы внутренней проверки. Майнер не меняет лимиты мощности.
+| GPU | Per-card allowance / Вклад в общий лимит |
+|---|---:|
+| RTX 3060 12 GB | 102 W |
+| RTX 3070 8 GB | 155 W |
+| RTX 3070 Laptop 8 GB | 97 W |
 
-## Offline inventory · Проверка CSV
+Other GPUs require a readable power limit and board draw no greater than 101% of that limit. The following models also have maximum configured power limits.
 
-Save the NVIDIA inventory outside the kit folder on the target rig. Read the resulting file on a trusted machine with the verified kit. The second command has no GPU dependency.
+На остальных картах нужен читаемый лимит мощности. Потребление платы должно быть в пределах 101% этого лимита. Для перечисленных ниже моделей также ограничен сам заданный лимит.
 
-На риге сохраните таблицу NVIDIA за пределами папки комплекта. Проверьте полученный файл на доверенном компьютере с проверенным комплектом. Для второй команды видеокарта не нужна.
-
-```sh
-nvidia-smi --query-gpu=index,name,pci.bus_id,compute_cap,memory.total --format=csv,noheader,nounits > ../inventory.csv
-python3 -IB preflight.py --inventory ../inventory.csv
-```
-
-Five fields in order, without headers or units. Пять полей по порядку без заголовков и единиц измерения — индекс, полное имя модели, адрес PCI, вычислительная совместимость CUDA, объём памяти в МиБ.
-
-```csv
-0,NVIDIA GeForce RTX 3070,00000000:0A:00.0,8.6,8192
-1,NVIDIA GeForce RTX 3060,00000000:0B:00.0,8.6,12288
-```
-
-A 3060 must report at least 11,000 MiB. RTX 3060 Ti and 3070 Ti appear only in diagnostics. Passing the preliminary Ti checks for compute capability 8.6 and 7,168 MiB of memory never enables mining. A device check is still required.
-
-Для RTX 3060 драйвер должен показать от 11 000 МиБ. RTX 3060 Ti и RTX 3070 Ti доступны только для диагностики. Даже если они проходят предварительные проверки на совместимость CUDA 8.6 и 7 168 МиБ памяти, запуск майнинга на них отключён. Включение Ti в список для запуска прервёт старт.
+| GPU | Maximum PL / Максимальный PL |
+|---|---:|
+| RTX 3080 10 GB / 12 GB | 320 / 350 W |
+| RTX 4070 / 4080 / 4090 | 215 / 320 / 450 W |
+| RTX 5070 Ti / 5080 / 5090 | 300 / 360 / 600 W |
