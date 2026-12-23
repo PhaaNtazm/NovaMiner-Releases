@@ -1,15 +1,21 @@
-# NovaMiner 0.6.1 · Developer fee / Комиссия разработчика
+# NovaMiner 0.6.2 · Developer fee / Комиссия разработчика
 
-**Mandatory 1% time budget per GPU from the first run.** Before installation, verify the archive signature and SHA-256, read the [beta license](BETA.md) and check the destination below. Run this version only if you and the equipment owner accept these terms. This build has no fee switch, checkbox or activation flag.
+**The developer fee budget is 1% of each GPU’s active time, including switching.** It is mandatory from the first run. Before installation, verify the archive signature and SHA-256, read the [beta license](BETA.md) and check the destination below. Run this version only if you and the equipment owner accept these terms. This build has no fee switch, checkbox or activation flag.
 
-**С первого запуска действует обязательный бюджет комиссии 1% на каждую карту.** До установки проверьте подпись архива и его SHA-256, прочитайте [лицензию беты](BETA.md) и сверьте реквизиты ниже. Запускайте эту версию только с вашего согласия и согласия владельца оборудования. В этой сборке нет переключателя комиссии, галочки или флага активации.
+**Бюджет комиссии составляет 1% активного времени каждой карты с учётом переключений.** Комиссия обязательна с первого запуска. До установки проверьте подпись архива и его SHA-256, прочитайте [лицензию беты](BETA.md) и сверьте реквизиты ниже. Запускайте эту версию только с вашего согласия и согласия владельца оборудования. В этой сборке нет переключателя комиссии, галочки или флага активации.
+
+## Developer payout address · Адрес выплат разработчику
+
+This release changes the PEARL address for `NovaMiner-dev`. Compare the full address below with the one shown at startup. Keep your own payout address in your flight sheet. Your pool, port and the 1% budget stay the same.
+
+В этой сборке изменён адрес PEARL для `NovaMiner-dev`. Сверьте полный адрес в таблице с адресом при запуске. В полётном листе оставьте свой адрес выплат. Пул, порт и бюджет 1% остаются прежними.
 
 | Setting / Параметр | Value / Значение |
 |---|---|
 | Developer / Получатель | NovaMiner |
 | Active time per GPU / Активное время каждой карты | **1%** |
 | Pool / Пул | Your Pearl host and port / Ваш сервер и порт Pearl |
-| Public Pearl payout address / Публичный адрес выплат PEARL | `prl1p59ajc2zu33y224s7hdkgwy5t22un66jrahenzgh9q3nrw786myxqpeq0se` |
+| Public Pearl payout address / Публичный адрес выплат PEARL | `prl1pth52wf3sqtk7gzuuxlkw0yp9waf3ljhz26afr5d04ctd4f2jdavs7ufpen` |
 | Worker / Воркер | `NovaMiner-dev` |
 | Developer mining / Работа разработчика | PEARL only, no NOCK / Только PEARL без NOCK |
 
@@ -39,17 +45,17 @@ The developer worker uses the address above even if your PEARL address matches i
 
 The user pool session normally stays open. A separate process uses the developer settings without copying the user login, password or additional payout suffix. Pool traffic uses unencrypted TCP. The pool can observe the connection IP. User-only hashrate may dip temporarily during developer work, especially on one GPU. Check Hive watchdog thresholds before use and keep protections enabled. Hardware or driver faults may still interrupt mining.
 
-Check the destination at startup. Compare worker records on your selected pool. The Hive log reports user shares separately. Inspect the per-slot `fee_v1` array in `/run/novaminer061beta/status.json` using the field guide below. Counters are sampled during the current supervisor run and can span several GPU client sessions. They do not establish that a payment was made.
+Check the destination at startup. Compare worker records on your selected pool. The Hive log reports user shares separately. Inspect the per-slot `fee_v1` array in `/run/novaminer062beta/status.json` using the field guide below. Counters are sampled during the current supervisor run and can span several GPU client sessions. They do not establish that a payment was made.
 
 The per-slot `admission_v1` entries describe the current GPU client session and can be empty before a report arrives. A rising `deferred` count means the client waited its turn. A true `fault` means the group mechanism failed for this client. It may keep mining for you but will not attempt another developer window in this session. Stop in Hive and verify the matching package, `memfd`, `/proc/self/fd` and `OFD` lock support. Group setup failure blocks startup before any new profile is applied. A client join failure can happen later, after clocks were applied.
 
-In `recovery.jsonl`, exit code `55` means the internal compute guard refused startup (`force_reject`). Exit code `56` means the GPU client failed to join the group. Use the complete matching 0.6.1 Hive kit. If the error repeats, stop and follow the recovery instructions in README.txt.
+In `recovery.jsonl`, exit code `55` means the internal compute guard refused startup (`force_reject`). Exit code `56` means the GPU client failed to join the group. Use the complete matching 0.6.2 Hive kit. If the error repeats, stop and follow the recovery instructions in README.txt.
 
 Confirm actual credit in the selected pool’s dashboard. A sent share, an accepted share and a payout are different events. Stop immediately for an unexpected destination, repeated errors or overheating.
 
 An error in the 181–184 range immediately stops the affected calculation. A diagnostic entry is separate from the share counters. It cannot confirm acceptance or payment. Client recovery keeps the same fee rules.
 
-To end participation, stop mining in HiveOS and wait for all clients to exit. Before removing 0.6.1 or switching back, confirm the original clocks are back and `/run/novaminer061beta/clock-undo.json` is absent. Complete pending recovery in 0.6.1. When leaving 0.5.7, restore clocks in 0.5.7 first. Never delete the journal manually. Follow the rollback instructions in the kit’s README.txt and check the previous version’s fee before applying its saved sheet.
+To end participation, stop mining in HiveOS and wait for all clients to exit. Before removing 0.6.2 or switching back, confirm the original clocks are back and `/run/novaminer062beta/clock-undo.json` is absent. Complete pending recovery in 0.6.2. Before upgrading, restore clocks using the version that set them. Never delete the journal manually. Follow the rollback instructions in the kit’s README.txt and check the previous version’s fee before applying its saved sheet.
 
 ## Русский
 
@@ -71,17 +77,17 @@ To end participation, stop mining in HiveOS and wait for all clients to exit. Be
 
 Обычно соединение с пользовательским пулом сохраняется. Отдельный процесс использует настройки разработчика без копирования логина, пароля и дополнительного суффикса выплат пользователя. Трафик пула идёт по TCP без шифрования. Пул видит IP подключения. Во время комиссионного задания показания пользовательского хешрейта могут временно снижаться, особенно на одной карте. Перед запуском проверьте пороги watchdog Hive и оставьте защиту включённой. Сбои карты или драйвера могут прервать майнинг.
 
-При запуске сверьте получателя. Проверьте обоих воркеров на выбранном пуле. В журнале Hive шары пользователя выводятся отдельно. В файле `/run/novaminer061beta/status.json` массив `fee_v1` содержит данные по слотам. Счётчики обновляются периодически в рамках текущего запуска управляющего процесса и могут охватывать несколько сессий клиента GPU. Сами по себе они не подтверждают выплату.
+При запуске сверьте получателя. Проверьте обоих воркеров на выбранном пуле. В журнале Hive шары пользователя выводятся отдельно. В файле `/run/novaminer062beta/status.json` массив `fee_v1` содержит данные по слотам. Счётчики обновляются периодически в рамках текущего запуска управляющего процесса и могут охватывать несколько сессий клиента GPU. Сами по себе они не подтверждают выплату.
 
 Записи массива `admission_v1` относятся к текущей сессии клиента каждой карты. До первого отчёта запись может быть пустой. Рост `deferred` означает, что клиент ждал своей очереди. Значение true в поле `fault` означает сбой координации. Клиент может продолжать майнить для вас, но больше не запрашивает комиссионные окна в этой сессии. Остановите майнер в Hive. Проверьте комплект, поддержку `memfd`, доступ к `/proc/self/fd` и блокировки `OFD`. Если создать группу не удалось, запуск останавливается до применения нового профиля. При присоединении отдельного клиента ошибка может возникнуть позже, когда частоты уже изменены.
 
-В журнале `recovery.jsonl` код выхода `55` означает запрет старта встроенной проверкой вычислительного ядра (`force_reject`). Код выхода `56` означает, что клиент GPU не смог войти в группу. Используйте единый комплект Hive версии 0.6.1. Если ошибка повторяется, остановите майнер и выполните восстановление по README.txt.
+В журнале `recovery.jsonl` код выхода `55` означает запрет старта встроенной проверкой вычислительного ядра (`force_reject`). Код выхода `56` означает, что клиент GPU не смог войти в группу. Используйте единый комплект Hive версии 0.6.2. Если ошибка повторяется, остановите майнер и выполните восстановление по README.txt.
 
 Фактические начисления проверяйте на выбранном пуле. Отправка шары, её приём и выплата — три разных события. При неожиданном адресе, повторных ошибках или перегреве немедленно остановите майнер.
 
 При ошибке 181–184 клиент сразу прекращает затронутый расчёт. Диагностическая запись хранится отдельно от счётчиков шар и не подтверждает приём шары или выплату. При восстановлении клиента правила комиссии сохраняются.
 
-Чтобы прекратить участие, остановите майнер в HiveOS и дождитесь выхода всех клиентов. До удаления 0.6.1 или отката проверьте возврат исходных частот и отсутствие файла `/run/novaminer061beta/clock-undo.json`. Завершите восстановление в 0.6.1. При переходе с 0.5.7 сначала верните частоты в 0.5.7. Не удаляйте журнал вручную. Следуйте инструкции по откату из файла README.txt в комплекте и проверьте комиссию прежней версии перед применением её сохранённого листа.
+Чтобы прекратить участие, остановите майнер в HiveOS и дождитесь выхода всех клиентов. До удаления 0.6.2 или отката проверьте возврат исходных частот и отсутствие файла `/run/novaminer062beta/clock-undo.json`. Завершите восстановление в 0.6.2. Перед обновлением верните частоты в той версии, которая их изменила. Не удаляйте журнал вручную. Следуйте инструкции по откату из файла README.txt в комплекте и проверьте комиссию прежней версии перед применением её сохранённого листа.
 
 ## Local counters / Локальные счётчики
 

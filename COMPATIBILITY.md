@@ -1,6 +1,10 @@
-# NovaMiner 0.6.1 Beta · NVIDIA
+# NovaMiner 0.6.2 Beta · NVIDIA
 
-[Install](README.md) · [Установка](README.ru.md) · [Benchmarks / Бенчмарки](BENCHMARKS.md) · [HiveOS](HIVEOS.md)
+[Install](README.md#install-on-hiveos) · [Установка](README.ru.md#установка-в-hiveos) · [Results by version / Результаты по версиям](BENCHMARKS.md) · [HiveOS](HIVEOS.md#gpu_buses)
+
+[0.6.2 Beta · Release / Выпуск](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.2-beta)
+
+[0.6.2 Beta · Earlier revision / Предыдущая ревизия](BENCHMARKS-0.6.2.md) · [0.6.1 Beta](BENCHMARKS-0.6.1.md) · [0.6.0 archive / Архив 0.6.0](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/v0.6.1-beta/BENCHMARKS.md)
 
 **HiveOS x86-64 · CUDA Compute Capability 8.6, 8.9, 12.0 · 1–16 GPUs**
 
@@ -20,9 +24,14 @@ Startup requires a compatible NVIDIA driver, usable GPU resources, valid telemet
 
 Для запуска нужны совместимый драйвер NVIDIA, достаточные ресурсы GPU, рабочие датчики и успешная самопроверка. Совместимость архитектуры не гарантирует запуск на каждой плате. В этот выпуск входит только версия для HiveOS с NVIDIA.
 
+[Select one GPU before applying the sheet / Выберите одну карту до применения листа](HIVEOS.md#gpu_buses) · [System requirements / Системные требования](SECURITY.md#requirements--требования)
+
+The mandatory developer fee uses a budget of 1% of each GPU’s active time, including switching. The developer worker uses your pool server and port.  
+Бюджет обязательной комиссии разработчика составляет 1% активного времени каждой карты с учётом переключений. Воркер разработчика использует тот же сервер и порт пула. [Fee terms / Условия комиссии](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/main/DEVFEE.md)
+
 ## Operating limits · Ограничения
 
-These checks can stop the miner. The limits below are thresholds, not tuning targets. Keep cooling and hardware protections active.
+The miner may stop at these limits. Allow a safety margin when choosing settings. Keep cooling and hardware protections active.
 
 При выходе за эти пределы майнер может остановиться. В таблице указаны пороги защиты. Оставляйте охлаждение и аппаратные защиты включёнными.
 
@@ -36,6 +45,9 @@ These checks can stop the miner. The limits below are thresholds, not tuning tar
 For the first three models combined, total board draw must stay below the sum of their allowances. Each GPU must also stay below 220 W.
 
 На трёх основных моделях суммарная мощность должна быть ниже суммы допусков для этих карт. Каждая из них должна потреблять менее 220 Вт.
+
+The allowances below are contributions to a combined protection threshold. Set PL separately.  
+Значения ниже определяют общий порог защиты. PL настраивается отдельно.
 
 | GPU | Per-card allowance / Вклад в общий лимит |
 |---|---:|

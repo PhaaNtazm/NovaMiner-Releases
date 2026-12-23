@@ -1,65 +1,15 @@
-# NovaMiner 0.6.0 · PearlHash
+# NovaMiner · PearlHash · HiveOS
 
-**Per GPU** · Clock speeds and core offsets in MHz. Auto means no PL override. An arrow shows the target → actual clock. PL is the power limit. A dash marks an unknown setting.
+[English](README.md) · [Русский](README.ru.md) · [GPU compatibility / Совместимость](COMPATIBILITY.md)
 
-**На одну карту** · Частоты и смещение ядра указаны в МГц. При Auto лимит мощности не меняется. Стрелка показывает заданную частоту → фактическую. PL — лимит мощности. Прочерк означает, что значение неизвестно.
+| Version / Версия | GPU results / Результаты GPU |
+|---|---|
+| 0.6.2 Beta · Earlier revision / Предыдущая ревизия | [5 profiles / 5 профилей · RTX 3060 12 GB · RTX 3070 8 GB · RTX 3070 Laptop 8 GB](BENCHMARKS-0.6.2.md) |
+| 0.6.1 Beta | [RTX 3060 12 GB · RTX 3070 8 GB · RTX 3070 Laptop 8 GB](BENCHMARKS-0.6.1.md) |
+| 0.6.0 | [Historical table / Историческая таблица](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/v0.6.1-beta/BENCHMARKS.md) |
 
-## 0.6.0 Beta · HiveOS · `hive`
+The 0.6.0 table is preserved in the 0.6.1 release tag. Each table applies only to the version and revision shown.  
+Таблица 0.6.0 сохранена в теге 0.6.1. Показатели каждой таблицы относятся только к указанной версии и ревизии.
 
-| GPU | Core / Ядро | Memory / Память | Offset / Смещение | PL, W | Power / Вт | TH/s |
-|---|---:|---:|---:|---:|---:|---:|
-| RTX 3060 12 GB | 1800 | 810 | +300 | 100 | 90.4 | **51.77** |
-| RTX 3070 8 GB | 1695 | 810 | +200 | 140 | 125.8 | **79.69** |
-| RTX 3070 8 GB | 1700 → 1710 | 810 | +200 | 140 | 126.2 | **80.40** |
-| RTX 3070 8 GB | 1755 | 810 | +200 | 140 | 124.6 | **82.48** |
-| RTX 3070 8 GB | 1830 | 810 | +200 | 160 | 151.5 | **85.83** |
-| RTX 3070 8 GB | 1850 → 1860 | 810 | +200 | 150 | 145.4 | **87.28** |
-| RTX 3070 Laptop 8 GB | 1680 | 810 | +270 | Auto | 67.7 | **69.14** |
-| RTX 3070 Laptop 8 GB | 1710 | 810 | +240 | Auto | 72.1 | **70.32** |
-| RTX 3070 Laptop 8 GB | 1740 | 810 | +225 | Auto | 74.1 | **71.53** |
-| RTX 3070 Laptop 8 GB | 1740 | 810 | +270 | Auto | 75.5 | **71.56** |
-
-## Earlier 0.6.0 builds · Предыдущие сборки 0.6.0
-
-**Experimental support · Экспериментальная поддержка**
-
-Reference values only. Results may differ in the public beta.
-
-Справочные значения. В публичной бете результаты могут отличаться.
-
-### GeForce RTX 30
-
-| GPU | Core / Ядро | Memory / Память | Offset / Смещение | PL, W | Power / Вт | TH/s |
-|---|---:|---:|---:|---:|---:|---:|
-| RTX 3060 Ti 8 GB | 1753 | 6801 | — | 160 | 159.6 | **69.21** |
-| RTX 3080 10 GB | 547 | 9251 | — | 125 | 124.8 | **38.32** |
-| RTX 3090 24 GB | 1470 | 810 | +150 | 270 | 156.1 | **122.50** |
-| RTX 3090 24 GB | 1830 | 5001 | +150 | 345 | 316.5 | **154.29** |
-| RTX 3090 Ti 24 GB | 1470 | 810 | +150 | 300 | 136.1 | **124.67** |
-| RTX 3090 Ti 24 GB | 1980 | 5001 | +150 | 420 | 322.9 | **170.23** |
-| RTX 3090 Ti 24 GB | 2025 | 5001 | +150 | 420 | 346.7 | **174.10** |
-
-### GeForce RTX 40
-
-| GPU | Core / Ядро | Memory / Память | Offset / Смещение | PL, W | Power / Вт | TH/s |
-|---|---:|---:|---:|---:|---:|---:|
-| RTX 4060 Ti 16 GB | 2805 | 8751 | — | 165 | 159.2 | **98.64** |
-| RTX 4070 12 GB | 2655 | 5001 | +125 | 190 | 135.3 | **125.67** |
-| RTX 4070 12 GB | 2865 → 2854 | 5001 | 0 | 215 | 213.8 | **135.18** |
-| RTX 4070 Ti 12 GB | 2689 | 10251 | — | 220 | 219.5 | **166.41** |
-| RTX 4070 Ti SUPER 16 GB | 2756 | 10251 | — | 285 | 284.3 | **186.71** |
-| RTX 4090 24 GB | 2400 | 810 | +150 | 330 | 240.1 | **306.84** |
-| RTX 4090 24 GB | 2640 | 810 | +310 | 320 | 278.1 | **336.00** |
-| RTX 4090 24 GB | 2895 | 5001 | +200 | 450 | 440.7 | **371.07** |
-
-### GeForce RTX 50 · Blackwell · Experimental / Экспериментальная поддержка
-
-| GPU | Core / Ядро | Memory / Память | Offset / Смещение | PL, W | Power / Вт | TH/s |
-|---|---:|---:|---:|---:|---:|---:|
-| RTX 5070 12 GB | 2782 | 14001 | — | 250 | 189.8 | **122.26** |
-| RTX 5070 Ti 16 GB | 2130 → 2107 | 7001 | +150 | 250 | 118.0 | **131.76** |
-| RTX 5070 Ti 16 GB | 3090 → 3082 | 7001 | +400 | 250 | 245.9 | **191.88** |
-| RTX 5080 16 GB | 2678 | 14801 | — | 300 | 267.0 | **202.65** |
-| RTX 5090 32 GB | 1905 → 1897 | 810 | +200 | 420 | 247.8 | **278.16** |
-| RTX 5090 32 GB | 2940 → 2932 | 810 | +300 | 519 | 511.4 | **421.87** |
-| RTX 5090 32 GB | 3000 → 2984 | 7001 | +200 | 600 | 600.0 | **429.19** |
+The mandatory developer fee uses a budget of 1% of each GPU’s active time, including switching. The developer worker uses your pool server and port.  
+Бюджет обязательной комиссии разработчика составляет 1% активного времени каждой карты с учётом переключений. Воркер разработчика использует тот же сервер и порт пула. [Fee terms / Условия комиссии](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/main/DEVFEE.md)
