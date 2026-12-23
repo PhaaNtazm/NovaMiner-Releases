@@ -2,8 +2,8 @@
 
 **Earlier 0.6.2 Beta revision · Предыдущая ревизия 0.6.2 Beta**
 
-With the `hive` profile, speed marks the highest TH/s and efficiency the highest GH/J among the available settings for each model in this series. The RTX 3060 has one profile.  
-Для каждой модели с профилем `hive` в этой серии «Скорость» обозначает максимальный хешрейт, «Эффективность» — максимум GH/Дж. У RTX 3060 один профиль.
+Speed and efficiency label the highest TH/s and GH/J measured per model. The rows are HiveOS clock settings. We tested one configuration on the RTX 3060.  
+«Скорость» и «Эффективность» отмечают лучшие показатели TH/s и GH/Дж для каждой модели в этой серии. В строках приведены настройки разгона HiveOS. Для RTX 3060 проверили одну конфигурацию.
 
 | GPU | Priority / Приоритет | Core / Ядро MHz | Memory / Память MHz | Core offset / Смещение ядра MHz | Memory offset / Смещение памяти MHz | PL W | TH/s | Board W / Вт платы | GH/J · GH/Дж |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -16,6 +16,6 @@ With the `hive` profile, speed marks the highest TH/s and efficiency the highest
 **Auto** — no power limit override in HiveOS / лимит мощности в HiveOS не задан.
 
 The mandatory developer fee uses a budget of 1% of each GPU’s active time, including switching. The developer worker uses your pool server and port.  
-Бюджет обязательной комиссии разработчика составляет 1% активного времени каждой карты с учётом переключений. Воркер разработчика использует тот же сервер и порт пула. [Fee terms / Условия комиссии](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/main/DEVFEE.md)
+Бюджет обязательной комиссии разработчика составляет 1% активного времени каждой карты с учётом переключений. Воркер разработчика использует тот же сервер и порт пула. [Public 0.6.2 fee terms after the recipient change / Условия публичной 0.6.2 после смены получателя](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/ef7df4f12b7c0b1acfc20c9875765ea6162d481c/DEVFEE.md)
 
-[HiveOS](HIVEOS.md) · [Compatibility / Совместимость](COMPATIBILITY.md) · [All versions / Все версии](BENCHMARKS.md) · [0.6.1 Beta](BENCHMARKS-0.6.1.md) · [0.6.0](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/v0.6.1-beta/BENCHMARKS.md)
+[HiveOS](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/ef7df4f12b7c0b1acfc20c9875765ea6162d481c/HIVEOS.md) · [Compatibility / Совместимость](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/ef7df4f12b7c0b1acfc20c9875765ea6162d481c/COMPATIBILITY.md) · [All versions / Все версии](BENCHMARKS.md) · [0.6.1 Beta](BENCHMARKS-0.6.1.md) · [0.6.0](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/v0.6.1-beta/BENCHMARKS.md)
