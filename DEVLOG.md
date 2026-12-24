@@ -1,10 +1,30 @@
 # NovaMiner · Development log / Журнал разработки
 
-[English](#english) · [Русский](#русский) · [PearlHash data / Замеры PearlHash](BENCHMARKS.md)
+[English](#english) · [Русский](#русский) · [Results by revision / Данные по ревизиям](BENCHMARKS.md)
 
 ## English
 
+### 24 December 2026 · [NovaMiner 0.6.3 Beta](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.3-beta)
+
+The developer fee for this build is **0%**. NovaMiner reserves no GPU time for the developer, runs no developer jobs and never switches to a developer worker. Your pool’s own fees still apply.
+
+We confirmed pool mining on the RTX 3060, RTX 3070 and RTX 3070 Laptop after installing the signed package locally on two HiveOS rigs. The [published benchmarks](BENCHMARKS.md) cover earlier revisions.
+
+[0.6.2 Beta still has a 1% developer fee](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/ef7df4f12b7c0b1acfc20c9875765ea6162d481c/DEVFEE.md). [Update the installer and check the running version](HIVEOS.md#upgrade). Save your old flight sheet and begin with your usual clocks so you can compare the same GPU at the same settings.
+
+#### Share your results
+
+We’re collecting paired hashrate and power readings for RTX 40 and 50 GPUs at different clock settings. Check [compatibility](COMPATIBILITY.md) and [share a line for each configuration](https://github.com/PhaaNtazm/NovaMiner-Releases/issues).
+
+`GPU model and VRAM · NovaMiner version and archive SHA-256 prefix · core/memory MHz · core/memory offsets MHz · PL W or Auto · TH/s · measured board power W`
+
+Please omit wallet addresses, worker names, credentials and full logs. For a startup issue, add your driver version and a redacted error message.
+
+[Installation](README.md#install-on-hiveos) · [0.6.3 Beta · 0%](DEVFEE.md) · [Package verification](SECURITY.md#verification)
+
 ### 24 December 2026 · Next beta
+
+> At the time of this announcement the next beta was still in development. Its release entry is above.
 
 We’re preparing a NovaMiner beta for Pearl with a **0% developer fee**. The intended change removes time reserved for the developer, developer jobs and worker switching. Pool fees will still depend on your pool.
 
@@ -48,7 +68,27 @@ Version 0.6.2 Beta reserves 1% of each GPU’s active time for the mandatory dev
 
 ## Русский
 
+### 24 декабря 2026 · [NovaMiner 0.6.3 Beta](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.3-beta)
+
+Комиссия разработчика в этой сборке составляет **0%**. NovaMiner не резервирует время GPU для разработчика, не выполняет задания в его пользу и не переключается на его воркер. У пула может быть своя комиссия.
+
+Мы установили подписанный пакет локально на двух ригах HiveOS и подтвердили работу с пулом на RTX 3060, RTX 3070 и RTX 3070 Laptop. [Опубликованные замеры](BENCHMARKS.md) относятся к прежним ревизиям.
+
+[В 0.6.2 Beta сохраняется комиссия разработчика 1%](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/ef7df4f12b7c0b1acfc20c9875765ea6162d481c/DEVFEE.md). [Обновите установщик и проверьте запущенную версию](HIVEOS.md#обновление). Сохраните старый полётный лист и начните с привычных частот. Так вы сможете сравнить одну карту при одинаковых настройках.
+
+#### Результаты пользователей
+
+Особенно интересны данные по RTX 40 и 50. Сверьте [совместимость](COMPATIBILITY.md) и [поделитесь результатами](https://github.com/PhaaNtazm/NovaMiner-Releases/issues) по одной строке на каждую конфигурацию.
+
+`Модель и память GPU · версия NovaMiner и начало SHA-256 архива · ядро/память, МГц · смещения ядра/памяти, МГц · PL, Вт или Auto · TH/s · фактическая мощность платы, Вт`
+
+Не указывайте кошельки, имена воркеров и данные доступа. Не прикладывайте полные журналы. При проблеме с запуском добавьте версию драйвера и обезличенный текст ошибки.
+
+[Установка](README.ru.md#установка-в-hiveos) · [0.6.3 Beta · 0%](DEVFEE.md) · [Проверка пакета](SECURITY.md#verification)
+
 ### 24 декабря 2026 · Следующая бета
+
+> На момент анонса следующая бета ещё находилась в разработке. Запись о выпуске приведена выше.
 
 В следующей бета-версии NovaMiner для Pearl мы планируем снизить **комиссию разработчика до 0%**. Хотим полностью убрать переключения на воркер разработчика и резерв времени GPU. Комиссии пула по-прежнему определяет сам пул.
 

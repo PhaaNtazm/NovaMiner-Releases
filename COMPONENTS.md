@@ -1,8 +1,8 @@
-# NovaMiner 0.6.2 · Third-party notices / Сторонние компоненты
+# NovaMiner 0.6.3 · Third-party notices / Сторонние компоненты
 
-The HiveOS archive carries the original license texts, copyright lines and attribution files in `notices/` under its top-level miner directory. Keep that directory intact. This index supplements the original notices. Each third-party license governs its own material. NovaMiner's [beta license](BETA.md) applies to the licensor's original work and preserves all mandatory and third-party rights.
+The HiveOS archive carries the original license texts, copyright lines and attribution files in `notices/` under its top-level miner directory. Keep that directory intact. This index supplements the original notices. Each third-party license governs its own material. NovaMiner's [beta license](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/v0.6.3-beta/BETA.md) applies to the licensor's original work and preserves all mandatory and third-party rights.
 
-Оригиналы лицензий, сведения об авторстве и уведомления находятся в каталоге `notices/` внутри основной папки майнера в архиве HiveOS. Сохраняйте каталог целиком. Этот указатель дополняет оригиналы. Каждый сторонний компонент сохраняет свою лицензию. [Лицензия беты](BETA.md) касается собственных материалов лицензиара и сохраняет обязательные права и права по сторонним лицензиям.
+Оригиналы лицензий, сведения об авторстве и уведомления находятся в каталоге `notices/` внутри основной папки майнера в архиве HiveOS. Сохраняйте каталог целиком. Этот указатель дополняет оригиналы. Каждый сторонний компонент сохраняет свою лицензию. [Лицензия беты](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/v0.6.3-beta/BETA.md) касается собственных материалов лицензиара и сохраняет обязательные права и права по сторонним лицензиям.
 
 ## Component index / Указатель компонентов
 
@@ -42,8 +42,8 @@ Additional notices · Дополнительные уведомления
 * registry/SOURCE-ATTRIBUTIONS.txt
 * registry/GRABBAG-LICENSE.txt
 
-## HiveOS 0.6.2
+## HiveOS 0.6.3
 
-The HiveOS package includes two native modules for CPython 3.8+ built with Cython 3.1.6. See [Cython](https://github.com/cython/cython/tree/3.1.6) and the Cython files under notices/components. The pool client retains the separate engine identifier 0.6.0 for compatibility. The HiveOS package version is 0.6.2.
+The HiveOS package includes two native modules for CPython 3.8+ built with Cython 3.1.6. See [Cython](https://github.com/cython/cython/tree/3.1.6) and the Cython files under notices/components. The pool client reports NovaMiner/0.6.3. The HiveOS package version is 0.6.3.
 
-В пакете для HiveOS два модуля для CPython 3.8+ собраны с помощью Cython 3.1.6. Сведения о Cython есть в каталоге notices/components. Для совместимости клиент по-прежнему сообщает пулу идентификатор движка 0.6.0. Версия пакета HiveOS — 0.6.2.
+В пакете для HiveOS два модуля для CPython 3.8+ собраны с помощью Cython 3.1.6. Сведения о Cython есть в каталоге notices/components. Клиент сообщает пулу идентификатор NovaMiner/0.6.3. Версия пакета HiveOS — 0.6.3.

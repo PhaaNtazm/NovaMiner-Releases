@@ -1,21 +1,32 @@
-# HiveOS · NovaMiner 0.6.2 Beta
+# HiveOS · NovaMiner 0.6.3 Beta
 
-[Installation](README.md#install-on-hiveos) · [Установка](README.ru.md#установка-в-hiveos) · [License / Лицензия](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/main/BETA.md) · [Commission / Комиссия](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/main/DEVFEE.md) · [Limits / Ограничения](COMPATIBILITY.md)
+[0.6.2 Beta · previous instructions / прежняя инструкция](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/ef7df4f12b7c0b1acfc20c9875765ea6162d481c/HIVEOS.md) · [0.6.2 Beta · 1%](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/ef7df4f12b7c0b1acfc20c9875765ea6162d481c/DEVFEE.md)
+
+[README EN](README.md#install-on-hiveos) · [README RU](README.ru.md#установка-в-hiveos) · [License / Лицензия](BETA.md) · [0.6.3 Beta · 0%](DEVFEE.md) · [Limits / Ограничения](COMPATIBILITY.md)
 
 ## Package
 
-[Verify signature and checksums / Проверить подпись и суммы](SECURITY.md#signature--подпись) · [Upgrade / Обновление](#upgrade) · [Rollback / Откат](#rollback--откат)
+[v0.6.3-beta](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.3-beta) · [Verify before installing / Проверка](SECURITY.md#signature--подпись) · [Upgrade](#upgrade) · [Обновление](#обновление) · [Rollback / Откат](#rollback--откат)
 
-**Miner name / Имя майнера** — `novaminer062beta`
+**Miner name / Имя майнера** — `novaminer063beta`
 
 **Installation URL / Установочный URL**
 
 ```text
-https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.6.2-beta/novaminer062beta-0.6.2.tar.gz
+https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.6.3-beta/novaminer063beta-0.6.3.tar.gz
 ```
 
-The developer fee is mandatory. Its budget is 1% of each GPU’s active time, including switching. `NovaMiner-dev` uses the same pool server and port.  
-Бюджет обязательной комиссии разработчика составляет 1% активного времени каждой карты с учётом переключений. Воркер `NovaMiner-dev` использует тот же сервер и порт пула.
+**0% developer fee for 0.6.3 Beta.** No developer time, worker switches or developer jobs. Pool fees are separate. If you have 0.6.2 Beta, start with [Upgrade](#upgrade). It keeps its 1% fee until you switch packages.
+
+**Комиссия разработчика в 0.6.3 Beta составляет 0%.** Нет резерва времени GPU, переключений на воркер разработчика и заданий в его пользу. Условия пула действуют отдельно. Если у вас 0.6.2 Beta, начните с [обновления](#обновление). До смены пакета в ней сохраняется 1%.
+
+We installed the signed 0.6.3 Beta package locally on two HiveOS rigs and confirmed pool mining on the GeForce RTX 3060, RTX 3070 and RTX 3070 Laptop. This check did not cover downloads from the release URL or long-term stability.
+
+**About `README.txt`.** Both the file in the archive and the separate attachment say that hardware testing was still pending when the package was signed. We later verified that same archive on the GPUs listed above.
+
+Мы установили подписанный пакет 0.6.3 Beta локально на двух ригах HiveOS и подтвердили работу с пулом на GeForce RTX 3060, RTX 3070 и RTX 3070 Laptop. Загрузку по ссылке выпуска и длительную стабильность мы не проверяли.
+
+**О файле `README.txt`.** В архиве и в отдельном вложении осталось предупреждение о том, что на момент подписания пакета проверка на оборудовании ещё не состоялась. Позднее мы проверили именно этот архив.
 
 ## Fields
 
@@ -24,13 +35,13 @@ Save the current flight sheet and keep its installer. Choose PEARL and your publ
 
 | HiveOS | Value / Значение |
 |---|---|
-| Miner name / Имя майнера | `novaminer062beta` |
+| Miner name / Имя майнера | `novaminer063beta` |
 | Hash algorithm / Алгоритм | `pearlhash` |
 | Wallet and worker / Кошелёк и воркер | `%WAL%.%WORKER_NAME%` |
 | Pool URL / Адрес пула | One TCP endpoint / Один адрес TCP `host:port` |
 | Pass / Пароль | `x` |
 | TLS | Off / Выключен |
-| Extra config arguments / Дополнительные параметры | `hive` or [one GPU / одна карта](#gpu_buses) |
+| Extra config arguments / Дополнительные параметры | `hive` (default if blank / по умолчанию) or [one GPU / одна карта](#gpu_buses) |
 
 ## Mixed rigs · Смешанные риги
 
@@ -98,61 +109,115 @@ Use the [pool wizard](https://pearl.luckypool.io/how-to-mine) for the TCP endpoi
 
 Выберите TCP-сервер и порт в [мастере пула](https://pearl.luckypool.io/how-to-mine). Каждая карта открывает отдельное соединение. На границе диапазонов, включая 1000 TH/s, уточните у пула, какую скорость учитывать при выборе порта. Укажите один адрес. Автоматического переключения серверов нет.
 
-## Startup · Запуск
+## Startup
 
-Stop the previous miner and wait for clock restoration. Apply the saved configuration to one rig. The first launch without a cache may show `n/a` in HiveOS. Check each selected PCI bus and wait for a positive rate on every selected card. Confirm temperatures and the worker name in the pool dashboard. If failures repeat, temperatures rise past the limits or sensors stop reporting, stop the miner. Check cooling, clocks, drivers and file integrity before restarting. Keep safeguards enabled.
+**Before applying / До применения.** Save a copy of the old sheet, installer, signed list and signatures outside the cache. Record clocks, offsets, power and fan limits. Check the [model limits](COMPATIBILITY.md#limits), cooling, telemetry and rig watchdog for the selected cards. Stop the previous miner and wait for clock recovery.
 
-Остановите прежний майнер и дождитесь возврата частот. Примените подготовленный лист к одному ригу. При первом запуске без кэша в HiveOS возможно `n/a`. Сверьте выбранные шины PCI и дождитесь положительной скорости каждой выбранной карты. Проверьте температуры и имя воркера в панели пула. При повторных сбоях, перегреве или потере данных датчиков остановите майнер. Перед перезапуском проверьте охлаждение, частоты, драйвер и целостность файлов. Оставьте защиту включённой.
+Вне кэша сохраните копию старого листа, установщик, подписанный список и подписи. Запишите частоты, смещения, лимиты мощности и настройки вентиляторов. Сверьте [пределы модели](COMPATIBILITY.md#limits), охлаждение, датчики и порог watchdog для выбранных карт. Остановите прежний майнер и дождитесь возврата частот.
+
+Before applying the sheet, check the signed installer and [any cached or installed files](#installed-files) for this version. Stop if they differ. Apply the sheet to one rig, [verify the installation](#installed-files) and confirm **0.6.3** in the running miner. Check PCI buses, positive rates on selected cards, temperatures and your worker at the pool. Stop if the version differs, an unexpected developer connection appears, failures recur, limits are exceeded or telemetry disappears. Keep protection enabled.
+
+До применения листа сверьте подписанный установщик и [имеющиеся файлы этой версии в кэше и каталоге установки](#installed-files). При расхождении остановитесь. Примените лист к одному ригу. [Сверьте установку](#installed-files) и убедитесь, что запущена **0.6.3**. Проверьте шины PCI, положительную скорость выбранных карт, температуру и свой воркер на пуле. При несовпадении версии, неожиданном подключении разработчика, повторных сбоях, превышении порогов или пропаже датчиков остановите майнер. Не отключайте защиту.
+
+During a first start, calibration and device checks can show zero until a client starts work. Follow the startup phase in the console. Check the selected kernel and whether the client reused a calibration. Keep the watchdog enabled.
+
+При первом запуске во время калибровки и проверки карты скорость может оставаться нулевой. Следите за этапами в консоли. Проверьте выбранное ядро и использование кэша калибровки. Оставьте watchdog включённым.
 
 ## Upgrade
 
-**Replacing a cached 0.6.2 Beta · Переход с локальной 0.6.2 Beta**
+1. Read the new [license](BETA.md) and [fee terms](DEVFEE.md). Keep your previous installation available for rollback. For 0.6.2 follow its [shutdown and recovery instructions](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/ef7df4f12b7c0b1acfc20c9875765ea6162d481c/HIVEOS.md#rollback--откат) before changing files.
+2. In a copy of the sheet replace **both** the miner name and URL with the [matching pair](#package). Keep the same wallet, pool and initial clocks. An edited sheet alone cannot identify what is running.
+3. After shutdown, verify the installer against the signed list for **v0.6.3-beta**. Keep the previous archive, matching cache, URL record and installation together. Never overwrite an active installation or remove recovery records. If HiveOS reuses old files, stop and resolve the mismatch before continuing.
+4. Run the [update check](#update-check) before applying the sheet. Follow [Startup](#startup). A 0.6.2 process still operates under its 1% terms even if you have downloaded the new package.
 
-The miner name, version and archive filename are unchanged. The developer fee recipient has changed. A running copy uses its original recipient until you replace the package. The old archive may also have a valid signature.
+### Обновление
 
-У обеих ревизий совпадают имя майнера, версия и имя архива. Получатель комиссии изменился. До замены пакета запущенная копия использует прежнего получателя. Подпись старого архива тоже может быть действительной.
-
-1. Save the original sheet, its exact archive, signatures and signed checksums outside the installation and download cache. Check which sheet HiveOS will apply. A saved cloud sheet can still point to the earlier package.
-2. On a copy, set **Miner name and Installation URL** together. Keep your wallet, pool and clocks. Verify the new archive and its signed list. A local 0.6.2 Beta may have the same version or filename. Changing the sheet alone does not confirm replacement.
-3. Stop the miner and complete [clock recovery](#rollback--откат). Compare the cached archive with the new verified file. Move the old `novaminer062beta` directory, cached installer and `downloads/novaminer062beta.url`, if present, together to a rollback folder outside `/hive/miners/custom`. Place the new verified installer in `/hive/miners/custom/downloads/` and use HiveOS `custom-get` with the exact Installation URL above for a clean install. Reapplying a sheet can reuse old files. Keep unrelated downloads and recovery files intact. Do not copy startup data from the earlier installation.
-4. [Check the installed files](#installed-files) against the new archive before applying the sheet. A missing download cache is normal on a fresh system. If any file differs, keep the miner stopped and check the package and installation.
-5. Apply the sheet only after these checks. Compare the `NovaMiner-dev` recipient shown at startup with the [updated fee terms](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/main/DEVFEE.md). Check your worker on the pool. Stop if anything differs.
-
-**Кэш и замена пакета**
-
-1. Сохраните старый лист, соответствующий архив, подписи и список сумм вне установки и кэша загрузок. Проверьте, какой лист применит HiveOS. Сохранённый в облаке лист может указывать на прежний пакет.
-2. В копии листа задайте **имя майнера и установочный URL** вместе. Сохраните кошелёк, пул и частоты. Проверьте новый архив и подписанный список. У локальной 0.6.2 Beta могут совпадать версия или имя файла. Изменение листа само по себе не подтверждает замену.
-3. Остановите майнер и завершите [возврат частот](#rollback--откат). Сравните архив в кэше с новым проверенным файлом. Перенесите прежний каталог `novaminer062beta`, установщик из кэша и `downloads/novaminer062beta.url`, если они есть, в одну папку отката за пределами `/hive/miners/custom`. Поместите новый проверенный архив в `/hive/miners/custom/downloads/` и выполните чистую установку через `custom-get` с точным установочным URL выше. Повторное применение листа может оставить старые файлы. Сохраните остальные загрузки и файлы восстановления. Не переносите данные запуска GPU из прежней установки.
-4. Перед возобновлением работы [сверьте установленные файлы](#installed-files) с новым архивом. На новой системе кэш загрузок может отсутствовать. При расхождении оставьте майнер остановленным и проверьте пакет и установку.
-5. Применяйте лист только после успешной проверки. Сверьте получателя `NovaMiner-dev` при запуске с [новыми условиями комиссии](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/main/DEVFEE.md). Проверьте свой воркер на пуле. При несовпадении остановите майнер.
+1. Прочитайте новую [лицензию](BETA.md) и [условия комиссии](DEVFEE.md). Сохраните прежнюю установку для отката. На 0.6.2 перед сменой файлов [завершите остановку и восстановление частот](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/ef7df4f12b7c0b1acfc20c9875765ea6162d481c/HIVEOS.md#rollback--откат).
+2. В копии листа замените **одновременно имя майнера и URL** [из одного выпуска](#package). Сохраните кошелёк, пул и исходные частоты. Одного изменения листа недостаточно для проверки запущенной версии.
+3. После остановки сверьте установщик с подписанным списком **v0.6.3-beta**. Храните предыдущие архив, кэш, запись URL и установку вместе. Не перезаписывайте активную установку и не удаляйте записи восстановления. Если HiveOS использует прежние файлы, остановитесь и устраните расхождение.
+4. До применения листа выполните [проверку при обновлении](#update-check). Затем выполните [проверки запуска](#startup). Пока работает процесс 0.6.2, в нём действует 1%, даже если новый пакет уже скачан.
 
 ## Installed files
 
-**Проверка установленных файлов**
+### Before applying the sheet · До применения листа
 
-First [verify the release signature and checksums](SECURITY.md#signature--подпись). In the directory with the verified installer, compare the cached archive, the installed manifest and every listed file. A missing download cache is acceptable. Stop on any mismatch. Keep the saved sheet and original package. Reinstall from the [release](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.2-beta) after shutdown and clock recovery.
+First [verify the signatures](SECURITY.md#signature--подпись). Use Bash. Keep the verified archive in the current directory outside the HiveOS cache. Run the two blocks separately. The first checks the archive and any cached copy. On a first install the cache and installation directory can both be absent. Stop on any error.
 
-Сначала [проверьте подпись и контрольные суммы](SECURITY.md#signature--подпись). Из каталога с проверенным установщиком на риге сравните архив в кэше, установленный список сумм и каждый файл из него. Отсутствие скачанного архива в кэше допустимо. При несовпадении остановите майнер. Сохраните исходный пакет и полётник. После возврата частот повторите установку со [страницы выпуска](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.2-beta).
+Сначала [проверьте подписи](SECURITY.md#signature--подпись). Используйте Bash. Оставьте проверенный архив в текущем каталоге вне кэша HiveOS. Выполняйте два блока по отдельности. Первый сверяет архив и копию в кэше, если она есть. До первой установки кэша и каталога майнера может ещё не быть. При любой ошибке остановитесь и устраните причину.
 
 ```sh
 (
-  set -eu
-  archive='novaminer062beta-0.6.2.tar.gz'
+  set -euo pipefail
+  archive='novaminer063beta-0.6.3.tar.gz'
+  test -f "$archive" && test -s "$archive" || exit 1
+  test ! -L "$archive"
+  printf '%s  %s\n' '984d74243bf304210953c6200be4b57696518fa84b94f62fc00c30deafb2da65' "$archive" | sha256sum -c -
   cache="/hive/miners/custom/downloads/$archive"
-  installed='/hive/miners/custom/novaminer062beta'
-  if [ -e "$cache" ]; then cmp "$archive" "$cache"; fi
-  tar -xOzf "$archive" 'novaminer062beta/SHA256SUMS' | cmp - "$installed/SHA256SUMS"
-  cd "$installed"
-  sha256sum -c SHA256SUMS
+  if [ -e "$cache" ] || [ -L "$cache" ]; then
+    test ! -L "$cache"
+    test -f "$cache"
+    cmp "$archive" "$cache"
+  fi
 )
 ```
 
+### Update check
+
+**Updating or reinstalling / Обновление или повторная установка**
+
+Before applying a sheet, complete [Upgrade](#upgrade) steps 1–3 and the first check. If `novaminer063beta` is already installed, run the full check below **before** reusing the installation and again after startup. For a first switch from 0.6.2 with no 0.6.3 installation, run the full check only after installation. Keep the previous installer, matching cache, URL record, sheet and directory together for rollback. Never copy calibration or clock recovery data to the new version.
+
+До применения листа выполните шаги 1–3 раздела [Обновление](#обновление) и первый блок. Если `novaminer063beta` уже установлен, выполните полный блок ниже **до** повторного использования установки и ещё раз после запуска. При первом переходе с 0.6.2 без установленной 0.6.3 полный блок нужен только после установки. Для отката сохраните прежний архив, его кэш, запись URL, лист и каталог установки. Не переносите калибровку и данные восстановления частот в новую версию.
+
+### Immediately after installation · Сразу после установки
+
+From the same directory run the full check immediately after installation, even if the cache was empty. If it fails, stop the miner. Confirm both the miner name and URL in the flight sheet independently.
+
+Сразу после установки выполните полную проверку из того же каталога, даже если кэш был пуст. При ошибке остановите майнер. Отдельно сверьте имя майнера и URL в полётном листе.
+
+```sh
+(
+  set -euo pipefail
+  archive='novaminer063beta-0.6.3.tar.gz'
+  test -f "$archive" && test -s "$archive" || exit 1
+  test ! -L "$archive"
+  printf '%s  %s\n' '984d74243bf304210953c6200be4b57696518fa84b94f62fc00c30deafb2da65' "$archive" | sha256sum -c -
+  cache="/hive/miners/custom/downloads/$archive"
+  if [ -e "$cache" ] || [ -L "$cache" ]; then
+    test ! -L "$cache"
+    test -f "$cache"
+    cmp "$archive" "$cache"
+  fi
+  installed='/hive/miners/custom/novaminer063beta'
+  test -d "$installed"
+  test ! -L "$installed"
+  test -f "$installed/SHA256SUMS"
+  test ! -L "$installed/SHA256SUMS"
+  tar -xOzf "$archive" 'novaminer063beta/SHA256SUMS' | cmp - "$installed/SHA256SUMS"
+  cd "$installed"
+  test ! -L notices
+  while read -r hash file; do
+    test -f "$file"
+    test ! -L "$file"
+  done < SHA256SUMS
+  sha256sum -c SHA256SUMS
+  grep -Fx 'CUSTOM_NAME=novaminer063beta' h-manifest.conf
+  grep -Fx 'CUSTOM_VERSION=0.6.3' h-manifest.conf
+)
+```
+
+After startup check `NovaMiner 0.6.3` and `developer fee 0%` in the current console. These lines can appear before mining starts. After calibration, confirm fresh HiveOS statistics for version `0.6.3`, the selected PCI buses, positive rates on each selected GPU and your active worker at the pool.
+
+После запуска проверьте `NovaMiner 0.6.3` и `developer fee 0%` в текущей консоли. Эти строки могут появиться до начала добычи. После калибровки сверьте в свежей статистике HiveOS версию `0.6.3`, выбранные шины PCI и положительную скорость каждой выбранной карты. Убедитесь, что на пуле работает ваш воркер.
+
+If HiveOS reapplies a saved flight sheet, it can replace the local configuration. After a restart or a sheet change, check the running version and developer fee in the miner console.
+
+При повторном применении сохранённого полётного листа HiveOS может заменить локальную конфигурацию. После перезапуска или смены листа проверьте версию и комиссию разработчика в консоли запущенного майнера.
+
 ## Rollback · Откат
 
-Choose **Stop miner**, wait for all clients to exit, confirm the original clocks and check `/run/novaminer062beta/clock-undo.json`. If present, let this version complete recovery. Keep the journal intact. After recovery, verify the saved installer against its original signed list, restore the matching cached archive, URL record and installation, then apply the saved sheet. Confirm the previous fee recipient and your pool worker. If the old URL now serves a different file, use the saved original archive.
+Stop the miner and wait for all clients to exit. Confirm original clocks and finish any pending recovery in the current version. Verify the saved installer against its original signed list. Restore its matching installation, cache and URL record, then the saved flight sheet. Confirm the running version, clocks, power limits and worker. Restoring [0.6.2 Beta](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/ef7df4f12b7c0b1acfc20c9875765ea6162d481c/HIVEOS.md) restores its [1% developer fee](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/ef7df4f12b7c0b1acfc20c9875765ea6162d481c/DEVFEE.md).
 
-Нажмите **Stop miner**, дождитесь остановки всех клиентов, сверьте исходные частоты и проверьте наличие `/run/novaminer062beta/clock-undo.json`. Если файл существует, завершите восстановление в текущей версии. Сохраните журнал. После восстановления проверьте сохранённый установщик по исходному подписанному списку, верните соответствующие ему архив в кэше, файл URL и каталог установки, затем примените прежний лист. Сверьте прежнего получателя комиссии и свой воркер на пуле. Если прежний URL ведёт на другой файл, используйте сохранённый исходный архив.
+Остановите майнер и дождитесь завершения всех клиентов. Проверьте исходные частоты и завершите возможное восстановление в текущей версии. Сверьте сохранённый архив с его исходным подписанным списком. Верните соответствующие установку, кэш и запись URL, затем прежний полётник. Проверьте версию, частоты, лимиты мощности и воркер. При возврате на [0.6.2 Beta](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/ef7df4f12b7c0b1acfc20c9875765ea6162d481c/HIVEOS.md) возвращается её [комиссия разработчика 1%](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/ef7df4f12b7c0b1acfc20c9875765ea6162d481c/DEVFEE.md).
 
-Never overwrite an active installation. After restoring the previous sheet, confirm the worker and clocks. For rollback to [0.6.1 Beta](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.1-beta), keep its original `novaminer061beta` package and matching URL. Its embedded README.txt contains obsolete 0.6.0 instructions.
-
-Не перезаписывайте работающую установку. После возврата прежнего листа проверьте воркера и частоты. Для отката на [0.6.1 Beta](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.1-beta) сохраните её пакет `novaminer061beta` и соответствующий URL. Внутри этого старого архива README.txt содержит устаревшие указания для 0.6.0.
+0.6.2 Beta · [License / Лицензия](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/ef7df4f12b7c0b1acfc20c9875765ea6162d481c/BETA.md) · [Fee / Комиссия](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/ef7df4f12b7c0b1acfc20c9875765ea6162d481c/DEVFEE.md). Links to `main` in old documents point to current terms. / Ссылки на `main` в старых документах ведут на текущие условия.

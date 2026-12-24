@@ -1,6 +1,6 @@
 # NovaMiner 0.6.1 Beta · Pearl (PearlHash) · HiveOS
 
-[0.6.1 Beta](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.1-beta) · [Fee / Комиссия](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/main/DEVFEE.md)
+[0.6.1 Beta](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.1-beta) · [Fee / Комиссия](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/v0.6.1-beta/DEVFEE.md)
 
 The developer fee budget is 1% of each GPU’s active time, including switching.  
 Бюджет комиссии составляет 1% активного времени каждой карты с учётом переключений.

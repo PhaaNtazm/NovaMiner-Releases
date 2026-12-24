@@ -1,10 +1,10 @@
-# NovaMiner 0.6.2 Beta · NVIDIA
+# NovaMiner 0.6.3 Beta · PearlHash · HiveOS
 
-[Install](README.md#install-on-hiveos) · [Установка](README.ru.md#установка-в-hiveos) · [Results by version / Результаты по версиям](BENCHMARKS.md) · [HiveOS](HIVEOS.md#gpu_buses)
+[0.6.2 Beta · previous GPU limits / прежние пороги защиты](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/ef7df4f12b7c0b1acfc20c9875765ea6162d481c/COMPATIBILITY.md) · [0.6.2 fee / комиссия](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/ef7df4f12b7c0b1acfc20c9875765ea6162d481c/DEVFEE.md)
 
-[0.6.2 Beta · Release / Выпуск](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.2-beta)
+[v0.6.3-beta](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.3-beta) · [Requirements / Требования](SECURITY.md#requirements--требования) · [Single GPU / Одна карта](HIVEOS.md#gpu_buses) · [Results by revision / Результаты по ревизиям](BENCHMARKS.md)
 
-[0.6.2 Beta · Earlier revision / Предыдущая ревизия](BENCHMARKS-0.6.2.md) · [0.6.1 Beta](BENCHMARKS-0.6.1.md) · [0.6.0 archive / Архив 0.6.0](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/v0.6.1-beta/BENCHMARKS.md)
+## GPUs
 
 **HiveOS x86-64 · CUDA Compute Capability 8.6, 8.9, 12.0 · 1–16 GPUs**
 
@@ -20,16 +20,11 @@ The default `hive` profile preserves Hive clocks. Use it for mixed rigs and expe
 
 По умолчанию профиль `hive` сохраняет частоты HiveOS. Используйте его для смешанных ригов и экспериментальных моделей. Режимы `eco`, `balanced` и `performance` доступны только для первых трёх моделей. В таблице приведены целевые частоты ядра в МГц. Эти режимы запрашивают до 810 МГц по памяти и учитывают более низкие фиксации частот. ¹Для настольной RTX 3070 режим Performance сохраняет ранее установленную частоту ядра до 1860 МГц.
 
-Startup requires a compatible NVIDIA driver, usable GPU resources, valid telemetry and a successful self-check. Support for a GPU architecture does not guarantee every board will run. This release covers HiveOS only. AMD and Windows builds are separate.
+Before using a mixed rig, check each card separately. A listed architecture does not guarantee every board will work. Previously published profiles belong to the versions in [the archive](BENCHMARKS.md).
 
-Для запуска нужны совместимый драйвер NVIDIA, достаточные ресурсы GPU, рабочие датчики и успешная самопроверка. Совместимость архитектуры не гарантирует запуск на каждой плате. В этот выпуск входит только версия для HiveOS с NVIDIA.
+На смешанном риге проверьте каждую карту отдельно. Поддержка архитектуры не гарантирует работу всех плат. Ранее опубликованные профили относятся к версиям из [архива](BENCHMARKS.md).
 
-[Select one GPU before applying the sheet / Выберите одну карту до применения листа](HIVEOS.md#gpu_buses) · [System requirements / Системные требования](SECURITY.md#requirements--требования)
-
-The mandatory developer fee uses a budget of 1% of each GPU’s active time, including switching. The developer worker uses your pool server and port.  
-Бюджет обязательной комиссии разработчика составляет 1% активного времени каждой карты с учётом переключений. Воркер разработчика использует тот же сервер и порт пула. [Fee terms / Условия комиссии](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/main/DEVFEE.md)
-
-## Operating limits · Ограничения
+## Limits
 
 The miner may stop at these limits. Allow a safety margin when choosing settings. Keep cooling and hardware protections active.
 
@@ -64,3 +59,7 @@ Other GPUs require a readable power limit and board draw no greater than 101% of
 | RTX 3080 10 GB / 12 GB | 320 / 350 W |
 | RTX 4070 / 4080 / 4090 | 215 / 320 / 450 W |
 | RTX 5070 Ti / 5080 / 5090 | 300 / 360 / 600 W |
+
+Allow headroom below protection thresholds. Keep the watchdog and cooling active. If the expected rate for one card is below the rig watchdog threshold, use a separate rig.
+
+Оставьте запас до порогов защиты. Не отключайте watchdog и охлаждение. Если ожидаемая скорость одной карты ниже порога watchdog всей фермы, используйте отдельный риг.
