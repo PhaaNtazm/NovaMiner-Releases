@@ -1,12 +1,12 @@
 # NovaMiner 0.6.3 Beta · Pearl on NVIDIA
 
-[Русский](README.ru.md) · [Install](#install-on-hiveos) · [Compatibility](COMPATIBILITY.md) · [Results by revision](BENCHMARKS.md) · [Development log](DEVLOG.md#english)
+[Русский](README.ru.md) · [HiveOS flight sheet](HIVEOS.md#package) · [Compatibility](COMPATIBILITY.md) · [Results by revision](BENCHMARKS.md) · [Development log](DEVLOG.md#english)
 
 NovaMiner mines Pearl (PRL) with PearlHash on NVIDIA GPUs in HiveOS. Set clocks and power limits in HiveOS. NovaMiner selects a compute kernel for each GPU.
 
 **[0.6.3 Beta](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.3-beta) · [0% developer fee](DEVFEE.md).** All mining time goes to your worker. Your pool may charge its own fee.
 
-We installed the signed 0.6.3 Beta package locally on two HiveOS rigs and confirmed pool mining on the GeForce RTX 3060, RTX 3070 and RTX 3070 Laptop. This check did not cover downloads from the release URL or long-term stability.
+We confirmed pool mining on the GeForce RTX 3060, RTX 3070 and RTX 3070 Laptop with a local installation of the signed 0.6.3 Beta package. The clipboard check covered the preview only.
 
 **About `README.txt`.** Both the file in the archive and the separate attachment say that hardware testing was still pending when the package was signed. We later verified that same archive on the GPUs listed above.
 
@@ -16,19 +16,12 @@ Version 0.6.2 Beta retains its [1% fee](https://github.com/PhaaNtazm/NovaMiner-R
 
 ## Install on HiveOS
 
+**[Copy the 0.6.3 Beta flight sheet](HIVEOS.md#package)** · [Manual setup](HIVEOS.md#fields) · [Upgrade from 0.6.2](HIVEOS.md#upgrade)
+
 1. Read the [license](BETA.md), [system requirements](SECURITY.md#requirements--требования) and [operating limits](COMPATIBILITY.md). Use authorized hardware. Save your existing flight sheet, exact installer, clock settings and power limits.
 2. [Verify the archive and signed checksums](SECURITY.md#signature--подпись). Keep the installer compressed.
-3. In a copy of the sheet, select **PEARL**, your wallet, **Pool → Configure in miner** and **Miner → Custom → Setup Miner Config**. Use both fields below from the same release.
-
-**Miner name** `novaminer063beta`
-
-**Installation URL**
-
-```text
-https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.6.3-beta/novaminer063beta-0.6.3.tar.gz
-```
-
-4. In the [flight sheet](HIVEOS.md#fields), enter `pearlhash` and one unencrypted Stratum TCP endpoint. Use `%WAL%.%WORKER_NAME%`, pass `x` and TLS off. Leave Extra config arguments blank or use `hive` to keep HiveOS clocks. All compatible GPUs are selected by default. To run a single card, [specify its PCI bus](HIVEOS.md#gpu_buses). Check the watchdog threshold.
+3. In your farm, choose **Flight Sheets → Import from Clipboard** and select your own PEARL wallet. In the preview, the top **Pool** field may be blank. Open **Custom → Setup Miner Config → Pool URL** and check the example server or replace it with your pool’s address.
+4. Keep `%WAL%.%WORKER_NAME%` in **Wallet and worker**. If the name contains spaces, use `%WAL%.rig01` and replace only `rig01` with a short name. Save a new sheet. The `hive` profile keeps HiveOS clocks and uses all compatible GPUs. On a mixed rig, [select one GPU](HIVEOS.md#gpu_buses) and check the watchdog.
 5. If another miner is running, stop it and wait for clock recovery. Before applying the sheet, [check the installer, cache and any existing installation](HIVEOS.md#installed-files). After installation, run the full check and [confirm the version, selected GPUs, temperatures and pool worker](HIVEOS.md#startup). See [rollback](HIVEOS.md#rollback--откат) to restore your previous setup.
 
 ## Share your settings
