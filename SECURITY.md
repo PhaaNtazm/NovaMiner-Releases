@@ -1,77 +1,45 @@
-# NovaMiner 0.6.3 Beta · Verification / Проверка
-
-[0.6.2 Beta · previous verification guide / проверка прежнего выпуска](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/ef7df4f12b7c0b1acfc20c9875765ea6162d481c/SECURITY.md) · [0.6.2 fee / комиссия](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/ef7df4f12b7c0b1acfc20c9875765ea6162d481c/DEVFEE.md)
-
-[README EN](README.md) · [README RU](README.ru.md) · [v0.6.3-beta](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.3-beta) · [Developer fee 0% / Комиссия разработчика 0%](DEVFEE.md)
-
-## Requirements · Требования
-
-HiveOS x86-64, SSE4.1 CPU, CPython 3.8+, `libcrypto.so.1.1` or `libcrypto.so.3`, compatible NVIDIA driver, `nvidia-smi`, working Hive telemetry, readable Linux `/proc` and `flock` support. See [GPU compatibility and operating limits](COMPATIBILITY.md).
-
-Требуются HiveOS x86-64, CPU с SSE4.1, CPython 3.8+, `libcrypto.so.1.1` или `libcrypto.so.3`, совместимый драйвер NVIDIA, `nvidia-smi`, датчики Hive, доступ к Linux `/proc` и поддержка блокировок `flock`. См. [совместимость и ограничения](COMPATIBILITY.md).
-
-[Supported cards and protection limits / Карты и пороги защиты](COMPATIBILITY.md)
+# NovaMiner 0.7.0 Beta · Verification / Проверка
 
 ## Verification
 
-**novaminer063beta-0.6.3.tar.gz · 4362235 bytes / байт · SHA-256**
-
-```text
-984d74243bf304210953c6200be4b57696518fa84b94f62fc00c30deafb2da65
-```
-
-Use the files for **v0.6.3-beta** together. Do not mix the installer with signatures from an earlier release.
-
-Используйте файлы одного выпуска **v0.6.3-beta**. Подписи предыдущих версий для проверки нового установщика не подходят.
+**[0.7.0 Beta · Linux and HiveOS](PACKAGE.md#assets)** · [English](PACKAGE.md#english) · [Русский](PACKAGE.md#русский)
 
 ## Signature · Подпись
 
-Ed25519 · SHA-256 (`release-ed25519.pem`) · `8cc39bee587c956ddbabf42e28cb387a7b2162d6fa2f0de16c65c9aefbe01d65`
+From [v0.7.0-beta → Assets](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.7.0-beta), save `release-ed25519.pem`, `SHA256SUMS`, `SHA256SUMS.sig`, your archive and its matching `.sig` in a new directory. Use the **release** list, not the repository list or the list inside the archive. For HiveOS you can use the identical [installer](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/hiveos/novaminer-0.7.0.tar.gz) and [signature](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/hiveos/novaminer-0.7.0.tar.gz.sig) under the `hiveos` tag.
 
-Compare the SHA-256 fingerprint of `release-ed25519.pem` with a trusted copy. The same key signs the archive and the checksum list. A signature authenticates the file relative to this key. It gives no guarantee of performance or safety.
+В [v0.7.0-beta → Assets](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.7.0-beta) скачайте в новую папку `release-ed25519.pem`, `SHA256SUMS`, `SHA256SUMS.sig`, свой архив и его файл `.sig`. Нужен **список из выпуска**. У сайта и распакованных файлов свои списки. Для HiveOS под тегом `hiveos` доступны те же архив и подпись.
 
-Сверьте отпечаток SHA-256 файла `release-ed25519.pem` с доверенной копией. Архив и список сумм подписаны одним ключом. Подпись позволяет проверить подлинность файла относительно этого ключа. Она не гарантирует безопасность программы или её производительность.
+**HiveOS · Installation URL**
 
-Download the matching archive, archive signature, release checksum list, list signature and public key. From their directory, use OpenSSL 3 and `sha256sum`. Compare the first command’s output to the independently trusted fingerprint before proceeding. Both signature checks must succeed. Stop on any mismatch.
+~~~text
+https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/hiveos/novaminer-0.7.0.tar.gz
+~~~
 
-Скачайте архив, подпись архива, список сумм выпуска, подпись списка и открытый ключ. Выполняйте команды из этой папки с OpenSSL 3 и `sha256sum`. Сначала сравните вывод первой команды с независимо подтверждённым отпечатком. Продолжайте только при совпадении. Обе проверки подписей должны пройти успешно. При ошибке остановитесь.
+Compare the SHA-256 of the public PEM file with an independently trusted copy of the key used for 0.6.3. Stop if the key is untrusted, a file is missing or any check fails. Before extraction, run the block below in the download directory with Bash, OpenSSL 3 and GNU coreutils. For Linux, replace the filename on the first line with `NovaMiner-0.7.0-beta-linux-x86_64.tar.gz`.
 
-```sh
-sha256sum release-ed25519.pem
-```
-
-```sh
-openssl pkeyutl -verify -pubin -inkey release-ed25519.pem -rawin -in novaminer063beta-0.6.3.tar.gz -sigfile novaminer063beta-0.6.3.tar.gz.sig
-openssl pkeyutl -verify -pubin -inkey release-ed25519.pem -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig
-```
+Сверьте SHA-256 файла открытого ключа PEM с независимой доверенной копией ключа от 0.6.3. Без доверенного ключа, при нехватке файлов или любой ошибке остановитесь. До распаковки выполните блок в папке загрузки. Нужны Bash, OpenSSL 3 и GNU coreutils. Для Linux в первой строке замените имя архива на `NovaMiner-0.7.0-beta-linux-x86_64.tar.gz`.
 
 ## Checksums · Контрольные суммы
 
-The installer SHA-256 is also listed in the [signed release manifest](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.6.3-beta/SHA256SUMS).
+~~~bash
+file=novaminer-0.7.0.tar.gz
+(
+  set -euo pipefail
+  echo "8cc39bee587c956ddbabf42e28cb387a7b2162d6fa2f0de16c65c9aefbe01d65  release-ed25519.pem" | sha256sum --check -
+  openssl pkeyutl -verify -pubin -inkey release-ed25519.pem -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig
+  awk -v f="$file" '$2 == f && NF == 2 {print $0}' SHA256SUMS | sha256sum --check -
+  openssl pkeyutl -verify -pubin -inkey release-ed25519.pem -rawin -in "$file" -sigfile "$file.sig"
+  echo "Verified / Проверено: $file"
+)
+~~~
 
-SHA-256 установщика также указан в [подписанном списке файлов релиза](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.6.3-beta/SHA256SUMS).
+Proceed only after **Verified / Проверено** for your archive. The checks cover the key file, the signature on the release list, the archive checksum and its own signature, in that order. For another version, use its own signed list and filename.
 
-To check only the installer after verifying both signatures, compare the complete digest below with the archive entry in the signed list for this release.  
-Если из файлов списка нужен только установщик, после проверки обеих подписей сравните вывод команды со строкой архива в подписанном списке этого выпуска.
+Продолжайте только после **Verified / Проверено** с именем вашего архива. По порядку проверяются файл ключа, подпись списка выпуска, сумма архива и его отдельная подпись. Для другой версии нужны её подписанный список и имя файла.
 
-```sh
-sha256sum novaminer063beta-0.6.3.tar.gz
-```
+**HiveOS.** An old installer may reuse an earlier directory even after the URL changes. Verify the [installed copy](HIVEOS.md#cache) against the archive and check [the running version](HIVEOS.md#startup). A matching URL alone cannot confirm the update.
 
-Release files · Файлы выпуска — [`novaminer063beta-0.6.3.tar.gz`](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.6.3-beta/novaminer063beta-0.6.3.tar.gz) · [Archive signature / Подпись архива](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.6.3-beta/novaminer063beta-0.6.3.tar.gz.sig) · [Manifest signature / Подпись списка](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.6.3-beta/SHA256SUMS.sig) · [Public key / Открытый ключ](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/v0.6.3-beta/release-ed25519.pem)
+**HiveOS.** Старый установщик может оставить прежний каталог после смены URL. Сверьте [установленные файлы](HIVEOS.md#cache) с архивом и проверьте [запущенную версию](HIVEOS.md#проверка-запуска). Одного совпадения ссылки недостаточно.
 
-To verify a complete set, keep the files from the release and the Git checkout in separate directories. Each set has its own `SHA256SUMS` and signature. Run the following in the directory containing the complete set.
-
-Для полной проверки держите файлы из релиза и копию репозитория в разных папках. У каждого комплекта свои `SHA256SUMS` и подпись. Выполните команду в каталоге с полным комплектом.
-
-```sh
-openssl pkeyutl -verify -pubin -inkey release-ed25519.pem -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig && sha256sum -c SHA256SUMS
-```
-
-[Check the installed files in HiveOS / Проверить файлы на риге](HIVEOS.md#installed-files)
-
-## Support
-
-For non-sensitive issues, use [GitHub Issues](https://github.com/PhaaNtazm/NovaMiner-Releases/issues) with the version, GPU model, driver and a redacted error message. Never post credentials, wallet details, rig identifiers, IP addresses, complete logs or vulnerability details.
-
-Для обычной ошибки укажите в [GitHub Issues](https://github.com/PhaaNtazm/NovaMiner-Releases/issues) версию майнера, модель карты, драйвер и обезличенный текст ошибки. Не публикуйте пароли, адреса кошельков, идентификаторы рига, IP-адреса, полные журналы или подробности уязвимостей.
+[0.6.3 Beta · separate guide / прежняя инструкция](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/9423139dd9c85a41b260c16a17c7467e18d48861/SECURITY.md#verification) · [Previous installer / прежний установщик](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.3-beta)

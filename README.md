@@ -1,35 +1,34 @@
-# NovaMiner 0.6.3 Beta · Pearl on NVIDIA
+# NovaMiner 0.7.0 Beta for Pearl V3 on NVIDIA GPUs
 
-[Русский](README.ru.md) · [HiveOS flight sheet](HIVEOS.md#package) · [Compatibility](COMPATIBILITY.md) · [Results by revision](BENCHMARKS.md) · [Development log](DEVLOG.md#english)
+[Русский](README.ru.md) · [GPUs](COMPATIBILITY.md#english) · [Benchmarks](BENCHMARKS.md#english) · [Terms](LICENSE.md#english)
 
-NovaMiner mines Pearl (PRL) with PearlHash on NVIDIA GPUs in HiveOS. Set clocks and power limits in HiveOS. NovaMiner selects a compute kernel for each GPU.
+You can now [run NovaMiner directly on Linux x86-64](LINUX.md#english) or [use HiveOS Custom Miner](HIVEOS.md#install). The **developer fee is 0%**. Pool fees are separate.
 
-**[0.6.3 Beta](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.3-beta) · [0% developer fee](DEVFEE.md).** All mining time goes to your worker. Your pool may charge its own fee.
+You set the clocks. NovaMiner picks a kernel for each GPU model and checks it before mining starts. You don’t need to run calibration separately.
 
-We confirmed pool mining on the GeForce RTX 3060, RTX 3070 and RTX 3070 Laptop with a local installation of the signed 0.6.3 Beta package. The clipboard check covered the preview only.
+In pool tests across **0.7.0 builds**, we kept each card at the same clocks and measured **87.04 → 88.12 TH/s** on the RTX 3070, **144.83 → 148.13** on the 4070 Ti and **216.79 → 217.75** on the 5070 Ti. [Builds, settings and board power for nine GPUs](BENCHMARKS.md#english) · [What changed](DEVLOG.md#english) · [Fees by version](DEVFEE.md#english).
 
-**About `README.txt`.** Both the file in the archive and the separate attachment say that hardware testing was still pending when the package was signed. We later verified that same archive on the GPUs listed above.
+## Get started
 
-Version 0.6.2 Beta retains its [1% fee](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/ef7df4f12b7c0b1acfc20c9875765ea6162d481c/DEVFEE.md). Follow the [upgrade guide](HIVEOS.md#upgrade) and confirm which version actually started.
+[Choose a GitHub release asset](PACKAGE.md#assets) · [Check the signature](SECURITY.md#verification)
 
-[RTX 3060, 3070 and 3070 Laptop settings](BENCHMARKS-0.6.2.md) include measurements from an earlier 0.6.2 Beta revision. We have no published figures for 0.6.3 Beta yet.
+Before installing, match the archive’s SHA-256 against the signed list and check the [GPU requirements](COMPATIBILITY.md#english). If no signed release is available, keep your current version.
 
-## Install on HiveOS
+- **[HiveOS Custom Miner](HIVEOS.md#install).** Copy **Miner name** and **Installation URL** from the [HiveOS fields for your chosen release](HIVEOS.md#fields). Select your own PEARL wallet. Enter the pool address as `host:port` in Custom. [Installation URL](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/hiveos/novaminer-0.7.0.tar.gz) · For future updates on this link, change only `0.7.0` in the filename.
+- **[Linux x86-64](LINUX.md#install-and-upgrade).** Extract `NovaMiner-0.7.0-beta-linux-x86_64.tar.gz` into a separate empty directory. [Select GPUs by UUID](LINUX.md#gpu) and [enter four values](LINUX.md#first-run) at the terminal. Linux expects `stratum+tcp://host:port`.
 
-**[Copy the 0.6.3 Beta flight sheet](HIVEOS.md#package)** · [Manual setup](HIVEOS.md#fields) · [Upgrade from 0.6.2](HIVEOS.md#upgrade)
+Use a Pearl V3 pool that supports plain TCP. The connection is unencrypted, so use a trusted network.
 
-1. Read the [license](BETA.md), [system requirements](SECURITY.md#requirements--требования) and [operating limits](COMPATIBILITY.md). Use authorized hardware. Save your existing flight sheet, exact installer, clock settings and power limits.
-2. [Verify the archive and signed checksums](SECURITY.md#signature--подпись). Keep the installer compressed.
-3. In your farm, choose **Flight Sheets → Import from Clipboard** and select your own PEARL wallet. In the preview, the top **Pool** field may be blank. Open **Custom → Setup Miner Config → Pool URL** and check the example server or replace it with your pool’s address.
-4. Keep `%WAL%.%WORKER_NAME%` in **Wallet and worker**. If the name contains spaces, use `%WAL%.rig01` and replace only `rig01` with a short name. Save a new sheet. The `hive` profile keeps HiveOS clocks and uses all compatible GPUs. On a mixed rig, [select one GPU](HIVEOS.md#gpu_buses) and check the watchdog.
-5. If another miner is running, stop it and wait for clock recovery. Before applying the sheet, [check the installer, cache and any existing installation](HIVEOS.md#installed-files). After installation, run the full check and [confirm the version, selected GPUs, temperatures and pool worker](HIVEOS.md#startup). See [rollback](HIVEOS.md#rollback--откат) to restore your previous setup.
+## Upgrading from 0.6.3 Beta
 
-## Share your settings
+Keep the old sheet and verified installation for [rollback](HIVEOS.md#rollback). When [upgrading from 0.6.3](HIVEOS.md#upgrade), edit a copy and replace both **Miner name** and **Installation URL**. Check your clocks in HiveOS. Keep the pool, worker name and the full bus list in order. Clearing Extra can start all visible NVIDIA GPUs.
 
-We’re particularly interested in RTX 40 and 50 results. Check [model status](COMPATIBILITY.md) first. If you have two settings for one card, a line for each helps us see how board power changes with hashrate.
+## Your GPU results
 
-[Share a result on GitHub](https://github.com/PhaaNtazm/NovaMiner-Releases/issues)
+If your card is missing from the table, I’d particularly appreciate a result from you. Please include the GPU model, NovaMiner version, TH/s and board power in watts. If you have the clocks, offsets and power limit handy, they make it easier to compare your result with the [benchmarks](BENCHMARKS.md#english).
 
-`GPU model and VRAM · NovaMiner version and archive SHA-256 prefix · core/memory MHz · core/memory offsets MHz · PL W or Auto · TH/s · measured board power W`
+**[Share a result on GitHub](https://github.com/PhaaNtazm/NovaMiner-Releases/discussions/categories/show-and-tell)** or reply on [Bitcointalk](https://bitcointalk.org/index.php?topic=5603957.0) or the [HiveOS forum](https://hiveon.com/forum/t/novaminer-for-mining-pearl-on-nvidia-gpus-in-hiveos/89949). One post is enough.
 
-Use measured board power, not the configured limit. For a problem, include the driver version and a redacted error. Omit wallets, workers, credentials, rig IDs, IP addresses and full logs. [Reporting guidelines](SECURITY.md#support).
+[Report a bug](https://github.com/PhaaNtazm/NovaMiner-Releases/issues). Please leave out wallets, worker names, passwords, configuration files and full logs.
+
+[Third-party notices](THIRD_PARTY_NOTICES.md)

@@ -1,65 +1,39 @@
-# NovaMiner 0.6.3 Beta · PearlHash · HiveOS
+# NovaMiner · Pearl V3 · NVIDIA
 
-[0.6.2 Beta · previous GPU limits / прежние пороги защиты](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/ef7df4f12b7c0b1acfc20c9875765ea6162d481c/COMPATIBILITY.md) · [0.6.2 fee / комиссия](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/ef7df4f12b7c0b1acfc20c9875765ea6162d481c/DEVFEE.md)
+[Русский](#русский) · [English](#english) · [HiveOS](HIVEOS.md) · [Linux](LINUX.md) · [Замеры / Results](BENCHMARKS.md)
 
-[v0.6.3-beta](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.6.3-beta) · [Requirements / Требования](SECURITY.md#requirements--требования) · [Single GPU / Одна карта](HIVEOS.md#gpu_buses) · [Results by revision / Результаты по ревизиям](BENCHMARKS.md)
+## Русский
 
-## GPUs
+[Проверьте именно свою карту](HIVEOS.md#gpu_buses). У разных карт в HiveOS должны различаться номера шин. В [Linux](LINUX.md#gpu) используйте полные UUID.
 
-**HiveOS x86-64 · CUDA Compute Capability 8.6, 8.9, 12.0 · 1–16 GPUs**
+**HiveOS, 0.7.0 Beta, ревизия `b61a8faa`.** На пуле проверены десять плат трёх моделей — RTX 3060 12 ГБ, RTX 3070 8 ГБ и RTX 3070 Mobile 8 ГБ. У настольной 3070 — 46 SM, у Mobile — 40 SM. Драйвер может показывать `NVIDIA GeForce RTX 3070 Laptop GPU` даже на плате настольного формата. [Результаты под Linux](BENCHMARKS.md#русский) относятся к указанным там ревизиям.
 
-| GPU | Support / Поддержка | Eco | Balanced | Performance |
-|---|---|---:|---:|---:|
-| RTX 3060 12 GB | Beta | 1440 | 1800 | 1845 |
-| RTX 3070 8 GB | Beta | 1320 | 1650 | 1710¹ |
-| RTX 3070 Laptop 8 GB | Beta | 1470 | 1560 | 1680 |
-| Other compatible RTX 30 and RTX 40 | Experimental / Экспериментальная | — | — | — |
-| **GeForce RTX 50 · Blackwell** | **Experimental / Экспериментальная** | — | — | — |
+NovaMiner проверяет карты NVIDIA с вычислительными возможностями CUDA 8.6, 8.9 и 12.0. Для конкретной платы важны свободная память, драйвер и результат проверки на устройстве. Совпадение поколения не гарантирует запуск. Для GTX 10 и RTX 20 в этом комплекте нет совместимого варианта. AMD, Windows и Pearl V4/FP8 сюда не входят.
 
-The default `hive` profile preserves Hive clocks. Use it for mixed rigs and experimental cards. Other profiles are optional and available only for the first three models. The table gives core clock targets in MHz. These profiles request up to 810 MHz memory and respect lower existing locks. ¹For the desktop RTX 3070, Performance keeps an existing core lock up to 1860 MHz.
+### Перед первым запуском
 
-По умолчанию профиль `hive` сохраняет частоты HiveOS. Используйте его для смешанных ригов и экспериментальных моделей. Режимы `eco`, `balanced` и `performance` доступны только для первых трёх моделей. В таблице приведены целевые частоты ядра в МГц. Эти режимы запрашивают до 810 МГц по памяти и учитывают более низкие фиксации частот. ¹Для настольной RTX 3070 режим Performance сохраняет ранее установленную частоту ядра до 1860 МГц.
+Linux x86-64 или HiveOS, процессор с SSE4.1, совместимый драйвер NVIDIA, `nvidia-smi`, NVML и `libcrypto.so.3` либо `libcrypto.so.1.1`. Нужен системный CPython 3.8 или новее с обычным GIL и поддержкой расширений ABI3, в HiveOS по пути `/usr/bin/python3`. Для восстановления нужны `memfd_create`, `MFD_ALLOW_SEALING`, `fcntl` с поддержкой `F_ADD_SEALS` и `pread` и разрешение на их использование.
 
-Before using a mixed rig, check each card separately. A listed architecture does not guarantee every board will work. Previously published profiles belong to the versions in [the archive](BENCHMARKS.md).
+До настройки выполните [проверку Linux](LINUX.md#commands) или [проверку установщика HiveOS](HIVEOS.md#installed-files) в соответствующем каталоге. Версии Python недостаточно. При ошибке `memfd` или `fcntl seals` проверьте системный CPython и разрешения среды. Не обходите отказ. Архивы, внешние суммы и распакованные уведомления держите вне каталога программы. Дополнительный файл в нём может помешать проверке.
+### Limits
 
-На смешанном риге проверьте каждую карту отдельно. Поддержка архитектуры не гарантирует работу всех плат. Ранее опубликованные профили относятся к версиям из [архива](BENCHMARKS.md).
+**Пределы и защита.** До нагрузки проверьте пределы производителя конкретной платы и прошивки, ограничения владельца и площадки, охлаждение, лимиты мощности и защиту. Для GPU, hotspot и памяти действуют свои пределы. Запас до предела отличается от температуры датчика. Если рабочая граница или обязательный датчик неизвестны, запускать нагрузку нельзя.
+Более строгие условия задаются до настройки через `NOVA_OWNER_LIMITS`. Нужен абсолютный путь к проверенному файлу JSON за пределами установки. В файле укажите каждую выбранную карту по полному UUID и применимые ограничения `gpu_c`, `memory_c` в целых °C и `power_w` в ваттах. Файл может только ужесточить пределы. После изменения условий остановите программу и повторите проверку.
 
-## Limits
+## English
 
-The miner may stop at these limits. Allow a safety margin when choosing settings. Keep cooling and hardware protections active.
+[Check the exact GPU](HIVEOS.md#gpu_buses). HiveOS requires distinct bus numbers. In [Linux](LINUX.md#gpu), use full UUIDs.
 
-При выходе за эти пределы майнер может остановиться. В таблице указаны пороги защиты. Оставляйте охлаждение и аппаратные защиты включёнными.
+**HiveOS, 0.7.0 Beta, revision `b61a8faa`.** Pool tests covered ten boards across three models — RTX 3060 12 GB, RTX 3070 8 GB and RTX 3070 Mobile 8 GB. The desktop 3070 has 46 SMs and the Mobile has 40. A desktop board with a mobile chip can appear as `NVIDIA GeForce RTX 3070 Laptop GPU`. [Linux results](BENCHMARKS.md#english) apply to the revisions shown there.
 
-| Sensor or GPU / Датчик или модель | Limit / Порог |
-|---|---|
-| RTX 3060 12 GB, 3070, 3070 Laptop, 3080 10/12 GB, 4080, 5070 Ti, 5080, 5090 | GPU ≤ 64 °C |
-| RTX 4070, 4090, other unprofiled cards / остальные карты без отдельного профиля | GPU ≤ 75 °C |
-| Junction, if reported / Температура перехода при наличии датчика | < 85 °C |
-| Desktop RTX 3070 fan / Вентилятор настольной RTX 3070 | ≤ 80% |
+NovaMiner checks NVIDIA GPUs with CUDA compute capability 8.6, 8.9 or 12.0. Compatibility depends on the board, free memory, driver and on-device checks. A matching GPU generation alone does not guarantee a successful start. This package has no compatible path for GTX 10 or RTX 20 cards. AMD, Windows and Pearl V4/FP8 are outside its scope.
 
-For the first three models combined, total board draw must stay below the sum of their allowances. Each GPU must also stay below 220 W.
+### Before first use
 
-На трёх основных моделях суммарная мощность должна быть ниже суммы допусков для этих карт. Каждая из них должна потреблять менее 220 Вт.
+Linux x86-64 or HiveOS, a CPU with SSE4.1, a compatible NVIDIA driver, `nvidia-smi`, NVML and either `libcrypto.so.3` or `libcrypto.so.1.1`. Use system CPython 3.8 or later with the standard GIL and ABI3 extension support, at `/usr/bin/python3` on HiveOS. Recovery requires working `memfd_create`, `MFD_ALLOW_SEALING`, `fcntl` with `F_ADD_SEALS`, `pread` and permission to use them.
 
-The allowances below are contributions to a combined protection threshold. Set PL separately.  
-Значения ниже определяют общий порог защиты. PL настраивается отдельно.
+Before setup, run the [Linux check](LINUX.md#commands) or [HiveOS installer check](HIVEOS.md#installed-files) in the corresponding directory. The Python version alone is insufficient. For a `memfd` or `fcntl seals` error, check the system CPython build and runtime permissions. Do not bypass the failure. Keep archives, external checksum files and extracted notices outside the program directory. An extra file there can cause verification to fail.
+### Operating limits
 
-| GPU | Per-card allowance / Вклад в общий лимит |
-|---|---:|
-| RTX 3060 12 GB | 102 W |
-| RTX 3070 8 GB | 155 W |
-| RTX 3070 Laptop 8 GB | 97 W |
-
-Other GPUs require a readable power limit and board draw no greater than 101% of that limit. The following models also have maximum configured power limits.
-
-На остальных картах нужен читаемый лимит мощности. Потребление платы должно быть в пределах 101% этого лимита. Для перечисленных ниже моделей также ограничен сам заданный лимит.
-
-| GPU | Maximum PL / Максимальный PL |
-|---|---:|
-| RTX 3080 10 GB / 12 GB | 320 / 350 W |
-| RTX 4070 / 4080 / 4090 | 215 / 320 / 450 W |
-| RTX 5070 Ti / 5080 / 5090 | 300 / 360 / 600 W |
-
-Allow headroom below protection thresholds. Keep the watchdog and cooling active. If the expected rate for one card is below the rig watchdog threshold, use a separate rig.
-
-Оставьте запас до порогов защиты. Не отключайте watchdog и охлаждение. Если ожидаемая скорость одной карты ниже порога watchdog всей фермы, используйте отдельный риг.
+Before applying load, check the manufacturer’s operating limits for your board and firmware, owner and platform restrictions, cooling, power limits and protections. GPU, hotspot and memory sensors have distinct limits. Thermal headroom is a relative reading. Do not start a workload if an operating limit or a required sensor is unknown.
+For stricter limits, set `NOVA_OWNER_LIMITS` before configuration to the absolute path of a verified JSON file outside the installation. Include the full UUID of each selected GPU and the applicable `gpu_c` and `memory_c` limits in whole °C and `power_w` in watts. The file can only tighten limits. If conditions change, stop the program and repeat the checks.
