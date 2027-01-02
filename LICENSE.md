@@ -1,10 +1,10 @@
-# NovaMiner 0.7.0 Beta · Условия использования / Terms of use
+# NovaMiner 0.7.1 Beta · Условия использования / Terms of use
 
 [Русский](#русский) · [English](#english) · [Сторонние компоненты / Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ## Русский
 
-Эти условия применяются только к экземпляру NovaMiner 0.7.0 Beta, который правообладатель выпустил с этим текстом через [официальный источник](https://github.com/PhaaNtazm/NovaMiner-Releases/releases). Архив должен совпадать с подписанным списком контрольных сумм выпуска. До утверждения условий и выпуска соответствующего архива этот текст не предоставляет прав на программу.
+Эти условия применяются только к экземпляру NovaMiner 0.7.1 Beta, который правообладатель выпустил с этим текстом через [официальный источник](https://github.com/PhaaNtazm/NovaMiner-Releases/releases). Архив должен совпадать с подписанным списком контрольных сумм выпуска. До утверждения условий и выпуска соответствующего архива этот текст не предоставляет прав на программу.
 
 ### 1. Использование
 
@@ -32,7 +32,7 @@
 
 ## English
 
-These terms apply only to a copy of NovaMiner 0.7.0 Beta released with this text by the rights holder through the [official release page](https://github.com/PhaaNtazm/NovaMiner-Releases/releases). The archive must match the release’s signed checksum list. This text grants no software rights until the terms are approved and the corresponding archive is released.
+These terms apply only to a copy of NovaMiner 0.7.1 Beta released with this text by the rights holder through the [official release page](https://github.com/PhaaNtazm/NovaMiner-Releases/releases). The archive must match the release’s signed checksum list. This text grants no software rights until the terms are approved and the corresponding archive is released.
 
 ### 1. Use
 

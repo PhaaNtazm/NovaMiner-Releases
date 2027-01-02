@@ -4,7 +4,27 @@
 
 ## Русский
 
-Сравнили сборки **0.7.0** на пуле. В каждой паре использовали одну и ту же карту с одинаковыми частотами, смещениями и лимитом мощности. Слева от стрелки — результат первой сборки из заголовка, справа — второй. Версия 0.6.3 в этих парах не участвовала. Для итоговых архивов отдельных замеров нет.
+### 0.7.0 Beta и опытные сборки 0.7.1-dev
+
+База для всех пар — 0.7.0 Beta (`7a827f31`). В каждой строке — одна физическая карта на пуле Pearl V3. При смене клиента сохранили фактические частоты ядра и памяти, смещения и лимит мощности. Скорость рассчитана по выполненной работе за всё время измерения, мощность — по показаниям платы. Проценты рассчитаны до округления.
+
+**Столбец «Опыт» относится к отдельным сборкам 0.7.1-dev.** Для итоговых архивов 0.7.1 Beta здесь нет замеров. На двух картах в HiveOS сделали по одному сравнению. На RTX 5090 под Linux проверили один вариант дважды.
+
+| RTX | Ядро / память, МГц | Сдвиг ядра, МГц | PL, Вт | 0.7.0 · TH/s / Вт | Опыт · TH/s / Вт | Δ TH/s, % |
+|---|---:|---:|---:|---:|---:|---:|
+| 3060 12 GB | 1800/810 | +300 | 100 | 52,276 / 90,33 | 52,602 / 91,00 | +0,624% |
+| 3070 Laptop | 1740/810 | +270 | 115\* | 71,846 / 74,00 | 72,264 / 74,00 | +0,582% |
+| 5090 (1) | 2977/810 | +345 | 575 | 429,964 / 529,57 | 431,180 / 531,73 | +0,283% |
+| 5090 (2) | 2977/810 | +345 | 575 | 429,873 / 528,87 | 431,399 / 529,89 | +0,355% |
+
+\* На RTX 3070 Laptop действовал автоматический лимит 115 Вт. Смещение памяти везде 0 МГц. Настройки нужны для сравнения. На 5090 в обоих сравнениях действовало ограничение по мощности.
+
+- **RTX 5090.** В первом сравнении за основу взяли среднее двух запусков 0.7.0 до и после опыта. Обе пары дали около +0,3% при 2977/810 МГц. Во второй поменяли порядок запусков. В обоих случаях выросла и мощность. Опытная сборка `8f4babc0`.
+- **RTX 3060 12 ГБ и 3070 Laptop.** На каждой карте один раз сравнили 0.7.0 с опытной сборкой `2cf80258`. Этого мало для вывода по всей модели. Приём работы пулом для каждой карты отдельно в этих парах не подтверждён.
+
+### История 0.7.0
+
+Сравнили сборки **0.7.0** на пуле. В каждой паре использовали одну и ту же карту с одинаковыми частотами, смещениями и лимитом мощности. Слева от стрелки — результат первой сборки из заголовка, справа — второй. Версия 0.6.3 в этих парах не участвовала. Эти ранние сравнения предшествовали выпуску 0.7.0. Для новой серии выше использовали выпущенную 0.7.0.
 
 Указаны фактические частоты и мощность платы. Смещение памяти во всех парах 0 МГц. PL — лимит мощности в ваттах. Изменение скорости рассчитано до округления.
 
@@ -80,7 +100,27 @@
 
 ## English
 
-We compared **0.7.0 builds** on a pool. Each row follows one GPU from the first build to the second at the same clocks, offsets and power limit. These are comparisons within 0.7.0. We didn’t use 0.6.3 as a baseline or benchmark the final packages separately.
+### 0.7.0 Beta versus individual 0.7.1-dev builds
+
+The baseline is 0.7.0 Beta (`7a827f31`). Each row compares builds on the same board on a Pearl V3 pool. We kept actual core and memory clocks, offsets and the power limit fixed. Hashrate comes from work completed over the full measurement window. Power is the board reading. Percentages use unrounded values.
+
+**The test column covers several experiments.** These figures don’t measure the final 0.7.1 Beta downloads. We ran one comparison on each of the two HiveOS cards. On Linux we tested a separate change twice on the 5090.
+
+| RTX | Core / memory, MHz | Core offset, MHz | PL, W | 0.7.0 · TH/s / W | Test build · TH/s / W | Δ TH/s, % |
+|---|---:|---:|---:|---:|---:|---:|
+| 3060 12 GB | 1800/810 | +300 | 100 | 52.276 / 90.33 | 52.602 / 91.00 | +0.624% |
+| 3070 Laptop | 1740/810 | +270 | 115\* | 71.846 / 74.00 | 72.264 / 74.00 | +0.582% |
+| 5090 (1) | 2977/810 | +345 | 575 | 429.964 / 529.57 | 431.180 / 531.73 | +0.283% |
+| 5090 (2) | 2977/810 | +345 | 575 | 429.873 / 528.87 | 431.399 / 529.89 | +0.355% |
+
+\* The automatic power limit on the RTX 3070 Laptop was 115 W. Memory offset was zero throughout. These settings are for comparison. The 5090 was power limited in both comparisons.
+
+- **RTX 5090.** In the first comparison we averaged two baseline runs, one before and one after the test. The test build gained about 0.3% twice at 2977/810 MHz, including a second comparison with the run order reversed. Power rose both times. Test build `8f4babc0`.
+- **RTX 3060 12 GB and RTX 3070 Laptop.** We have one comparison per card for `2cf80258`. That’s too little to predict results for the whole model. These runs don’t confirm pool acceptance for each card separately.
+
+### Earlier 0.7.0 builds
+
+We compared **0.7.0 builds** on a pool. Each row follows one GPU from the first build to the second at the same clocks, offsets and power limit. These are comparisons within 0.7.0. These tests predated the 0.7.0 release. The newer comparison above uses the released 0.7.0 as its baseline.
 
 Clocks and board power are measured values. The memory offset was 0 MHz throughout. PL is the power limit in watts. We calculated the change in hashrate before rounding.
 

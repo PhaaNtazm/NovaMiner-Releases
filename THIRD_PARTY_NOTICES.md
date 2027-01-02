@@ -4,7 +4,7 @@
 
 The Linux package includes executables. The HiveOS installer contains the Linux package and additional integration files. Each third-party component retains its own license and notices. Preserve them during installation and upgrades. NovaMiner terms apply to the developer's original materials. Naming a vendor does not imply endorsement.
 
-## NovaMiner 0.7.0 Beta · Linux x86-64 и HiveOS
+## NovaMiner 0.7.1 Beta · Linux x86-64 и HiveOS
 
 Оригинальные тексты и указания авторства собраны в `THIRD_PARTY_LICENSES.zip`. Пути в таблице относятся к этому архиву. В архиве Linux он лежит в каталоге клиента, в HiveOS — в подкаталоге `miner/`. Файл `SHA256SUMS` внутри ZIP позволяет сверить извлечённые файлы. Подлинность самой поставки проверяется отдельно.
 

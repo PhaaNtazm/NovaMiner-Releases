@@ -1,12 +1,20 @@
-# NovaMiner 0.7.0 Beta for Pearl V3 on NVIDIA GPUs
+**[Download NovaMiner 0.7.1 Beta · 0% developer fee](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/tag/v0.7.1-beta)**
+
+GitHub still labels 0.5.7 (1% developer fee) as **Latest** because the newer betas are pre-releases.
+
+# NovaMiner 0.7.1 Beta · Pearl V3 · NVIDIA
 
 [Русский](README.ru.md) · [GPUs](COMPATIBILITY.md#english) · [Benchmarks](BENCHMARKS.md#english) · [Terms](LICENSE.md#english)
 
-You can now [run NovaMiner directly on Linux x86-64](LINUX.md#english) or [use HiveOS Custom Miner](HIVEOS.md#install). The **developer fee is 0%**. Pool fees are separate.
+[Linux x86-64](LINUX.md#english) · [HiveOS Custom Miner](HIVEOS.md#install) · **0% developer fee**. Pool fees are separate.
 
-You set the clocks. NovaMiner picks a kernel for each GPU model and checks it before mining starts. You don’t need to run calibration separately.
+**Upgrading from 0.7.0?** NovaMiner picks the kernel automatically. Keep your clocks, pool and GPU selection.
 
-In pool tests across **0.7.0 builds**, we kept each card at the same clocks and measured **87.04 → 88.12 TH/s** on the RTX 3070, **144.83 → 148.13** on the 4070 Ti and **216.79 → 217.75** on the 5070 Ti. [Builds, settings and board power for nine GPUs](BENCHMARKS.md#english) · [What changed](DEVLOG.md#english) · [Fees by version](DEVFEE.md#english).
+The **RTX 3060 12 GB and RTX 3070 Laptop 8 GB** use a new data preparation step. On the **RTX 5090 32 GB**, NovaMiner starts preparing the next batch of work sooner. Other GPUs, including the desktop 3070, 4070, 4090 and 5070 Ti, keep the same kernel as in 0.7.0.
+
+The [results by GPU](BENCHMARKS.md#english) are for individual test builds. [Development log](DEVLOG.md#english) · [Fees by version](DEVFEE.md#english).
+
+**HiveOS.** Back up the working installation and duplicate your flight sheet. If the URL contains `/download/hiveos/`, change `0.7.0` to `0.7.1` in the filename. Keep `novaminer` and your settings. [Check the cache and running version, or roll back](HIVEOS.md#upgrade).
 
 ## Get started
 
@@ -14,8 +22,8 @@ In pool tests across **0.7.0 builds**, we kept each card at the same clocks and 
 
 Before installing, match the archive’s SHA-256 against the signed list and check the [GPU requirements](COMPATIBILITY.md#english). If no signed release is available, keep your current version.
 
-- **[HiveOS Custom Miner](HIVEOS.md#install).** Copy **Miner name** and **Installation URL** from the [HiveOS fields for your chosen release](HIVEOS.md#fields). Select your own PEARL wallet. Enter the pool address as `host:port` in Custom. [Installation URL](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/hiveos/novaminer-0.7.0.tar.gz) · For future updates on this link, change only `0.7.0` in the filename.
-- **[Linux x86-64](LINUX.md#install-and-upgrade).** Extract `NovaMiner-0.7.0-beta-linux-x86_64.tar.gz` into a separate empty directory. [Select GPUs by UUID](LINUX.md#gpu) and [enter four values](LINUX.md#first-run) at the terminal. Linux expects `stratum+tcp://host:port`.
+- **[HiveOS Custom Miner](HIVEOS.md#install).** Copy **Miner name** and **Installation URL** from the [HiveOS fields for your chosen release](HIVEOS.md#fields). Select your own PEARL wallet. Enter the pool address as `host:port` in Custom. [Installation URL](https://github.com/PhaaNtazm/NovaMiner-Releases/releases/download/hiveos/novaminer-0.7.1.tar.gz).
+- **[Linux x86-64](LINUX.md#install-and-upgrade).** Extract `NovaMiner-0.7.1-beta-linux-x86_64.tar.gz` into a separate empty directory. [Select GPUs by UUID](LINUX.md#gpu) and [enter four values](LINUX.md#first-run) at the terminal. Linux expects `stratum+tcp://host:port`.
 
 Use a Pearl V3 pool that supports plain TCP. The connection is unencrypted, so use a trusted network.
 

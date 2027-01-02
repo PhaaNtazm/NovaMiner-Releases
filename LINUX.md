@@ -1,4 +1,4 @@
-# NovaMiner 0.7.0 Beta · Linux x86-64
+# NovaMiner 0.7.1 Beta · Linux x86-64
 
 [Русский](#русский) · [English](#english) · [Первый запуск / First run](#first-run) · [Проверка канала / Pipe check](#pipe) · [HiveOS](HIVEOS.md)
 
@@ -6,8 +6,10 @@
 
 ### Установка и обновление
 
+В 0.7.1 клиент проверяет возможности ядра Linux для защиты канала восстановления. При отказе проверьте [системные требования](COMPATIBILITY.md#перед-первым-запуском) до запуска.
+
 1. Сверьте [условия](LICENSE.md#русский), [оборудование и пределы](COMPATIBILITY.md#русский), затем [подпись и сумму архива Linux](PACKAGE.md#русский). При отсутствии выпуска или несовпадении реквизитов остановитесь. Для HiveOS нужен другой архив.
-2. Сохраните прежний архив, подпись, настройки и каталог. От обычного пользователя распакуйте новый архив в отдельную пустую папку. Перейдите в распакованный каталог `NovaMiner-0.7.0-beta-linux-x86_64/`, где находится `client.py`. Выполните команду проверки из [таблицы команд](#commands). Сверьте полную версию клиента и комиссию разработчика 0%. Эта проверка касается файлов и механизма восстановления. Карту и пул проверяют отдельно.
+2. Сохраните прежний архив, подпись, настройки и каталог. От обычного пользователя распакуйте новый архив в отдельную пустую папку. Перейдите в распакованный каталог `NovaMiner-0.7.1-beta-linux-x86_64/`, где находится `client.py`. Выполните команду проверки из [таблицы команд](#commands). Сверьте версию `0.7.1-beta` и комиссию разработчика 0%. Эта проверка касается файлов и механизма восстановления. Карту и пул проверяют отдельно.
 3. Остановите прежний клиент и дождитесь завершения всех его процессов и восстановления частот. Проверьте прежние настройки частот и лимит мощности. [Выберите карты по UUID](#gpu). Если `TMPDIR` не задана, клиент проверит и использует `/tmp`. Если переменная задана, нужен существующий локальный каталог пользователя с абсолютным путём без символических ссылок. При ошибке пути клиент остановится. Настройки храните вне установки. Задайте более строгие пределы владельца через [NOVA_OWNER_LIMITS](COMPATIBILITY.md#limits), если они требуются.
 4. Команда совместимости опрашивает оборудование. Калибровка и работа с пулом нагружают видеокарты. Для них нужны разрешение и проверенные защиты. Частоты задаёте вы. Перед добычей майнер проверяет назначенное для каждой карты ядро. Старые записи подбора игнорируются. Не переносите их или файлы восстановления между установками.
 
@@ -31,14 +33,16 @@
 
 **`nonce_namespace` означает, что для карты исчерпан диапазон работы.** Остановите автоматические повторы. Не повторяйте работу на том же входе и не сбрасывайте счётчик. Не переносите остаток работы на другую карту. Перезапуск, откат, смена ядра, цели или ID задания не доказывают, что вход новый. Переходите к работе только после подтверждения независимого входа. При сомнении оставьте карту остановленной.
 
-При защитной остановке сначала установите причину и восстановите безопасные условия. Для отката штатно остановите новый клиент, дождитесь выхода дочерних процессов и восстановления профиля. Повторно проверьте прежний архив и его установку. Верните прежний каталог с его настройками и ограничениями. Исключите одновременную работу двух версий на одной карте.
+При защитной остановке сначала установите причину и восстановите безопасные условия. Для отката штатно остановите новый клиент, дождитесь выхода дочерних процессов и восстановления профиля. Повторно проверьте прежний архив и его установку. Верните прежний каталог с его настройками и ограничениями. Исключите одновременную работу двух версий на одной карте. [Инструкция для 0.7.0](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/v0.7.0-beta/LINUX.md#проверка-и-откат).
 
 ## English
 
 ### Install and upgrade
 
+In 0.7.1 the client checks whether the Linux kernel can protect the recovery channel. If the check fails, review the [system requirements](COMPATIBILITY.md#before-first-use) before starting.
+
 1. Check the [terms](LICENSE.md#english), [hardware and operating limits](COMPATIBILITY.md#english), then the [signature and digest of the Linux archive](PACKAGE.md#english). Stop if the release is unavailable or the details differ. HiveOS uses a separate archive.
-2. Keep the previous archive, signature, settings and installation directory. As a regular user, extract the new archive into a separate empty directory. Enter the extracted `NovaMiner-0.7.0-beta-linux-x86_64/` directory containing `client.py`. Run the file check from the [command table](#commands). Match the full client version and 0% developer fee. This tests file integrity and recovery features. The GPU and pool need separate checks.
+2. Keep the previous archive, signature, settings and installation directory. As a regular user, extract the new archive into a separate empty directory. Enter the extracted `NovaMiner-0.7.1-beta-linux-x86_64/` directory containing `client.py`. Run the file check from the [command table](#commands). Check for `0.7.1-beta` and a 0% developer fee. This tests file integrity and recovery features. The GPU and pool need separate checks.
 3. Stop the previous client and wait for all processes to exit and clocks to recover. Check your existing clock settings and power limit. [Select GPUs by UUID](#gpu). If `TMPDIR` is unset, the client checks and uses `/tmp`. If set, it must be an absolute path to an existing local directory you own, without symlinks. An invalid path stops startup. Keep settings outside the installation. Set stricter owner limits through [NOVA_OWNER_LIMITS](COMPATIBILITY.md#operating-limits) if required.
 4. The compatibility command queries hardware. Calibration and pool operation put GPUs under load and require permission and verified safeguards. You control the clocks. Before mining, NovaMiner checks the kernel assigned to each GPU and ignores previous tuning records. Do not copy those records or recovery files between installations.
 
@@ -62,7 +66,7 @@ After reconnecting, wait for fresh work. A reply to an earlier job cannot establ
 
 **`nonce_namespace` means the GPU has exhausted its work range.** Prevent automatic retries. Never retry the same input or reset the counter. Do not move remaining work to another GPU. A restart, rollback, kernel change, target change or new job ID cannot establish that the input is new. Resume only on confirmed independent input. If unsure, keep the card stopped.
 
-After a protective stop, identify the cause and restore safe conditions first. To roll back, stop the new client normally and wait for child processes to exit and the profile to recover. Verify the previous archive and installation again. Restore the earlier directory with its own settings and limits. Keep each GPU under the control of just one version.
+After a protective stop, identify the cause and restore safe conditions first. To roll back, stop the new client normally and wait for child processes to exit and the profile to recover. Verify the previous archive and installation again. Restore the earlier directory with its own settings and limits. Keep each GPU under the control of just one version. [0.7.0 instructions](https://github.com/PhaaNtazm/NovaMiner-Releases/blob/v0.7.0-beta/LINUX.md#check-and-roll-back).
 
 ## Commands
 
